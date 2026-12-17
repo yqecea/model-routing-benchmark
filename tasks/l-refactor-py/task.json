@@ -1,0 +1,9 @@
+{
+ "project": "fulfil",
+ "roles": ["feature, refactoring"],
+ "domain": "python",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": ["fulfil/*.py", "tests/*.py"],
+ "prompt": "In {d} we started moving the config code from the old dotted-key lookups (`cfg_get` in fulfil/legacy_config.py) to the typed settings in fulfil/settings.py, and only got two modules done. Please finish the move: every module reads typed settings, and the old lookup API is gone for good, no wrapper left behind. The shop backend calls the functions in fulfil/api.py with the raw config and the environment, so those must behave exactly as they do today for every config we might have, including values that come in as strings from FULFIL_* environment variables. Keep the existing tests passing, add tests where they help, and tell me anything you found that made the move tricky."
+}

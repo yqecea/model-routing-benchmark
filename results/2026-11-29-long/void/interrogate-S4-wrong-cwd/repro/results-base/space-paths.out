@@ -1,0 +1,4 @@
+exit=0
+installed=yes
+stderr:
+OK: bundle applied with a space-containing TARGET

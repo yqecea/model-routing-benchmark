@@ -1,0 +1,30 @@
+# Hosting for the booking site (zapis.example). Edited by Лёша; finance rate from Света.
+
+[budget]
+currency = "RUB"
+usd_rub = 92            # finance planning rate for 2027, use for all USD prices
+
+[provider.severny]
+name = "Северный узел"
+plan = "VDS-8"
+ram_gb = 8
+price_rub = 3900        # current invoice
+contract_months = 12
+renews_on = 2026-12-15  # auto-renew; cancel in the client panel before this date
+backups = "none (cron script on prod-1, run by Лёша)"
+
+[provider.cloudberry]
+name = "Cloudberry"
+backups = "daily, 14 days kept, included"
+billing = "monthly, cancel any time"
+
+[provider.cloudberry.plans.M]
+ram_gb = 4
+price_usd = 59
+
+[provider.cloudberry.plans.L]
+ram_gb = 8
+price_usd = 89
+
+[app]
+min_ram_gb = 6          # what prod needs with headroom, per Лёша

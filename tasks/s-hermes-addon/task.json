@@ -1,0 +1,11 @@
+{
+ "project": "hermes-addon",
+ "roles": [
+  "investigation (how, parent model)"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": true,
+ "packet_files": [],
+ "prompt": "I am trying to understand the Python package in {d}/omh. Read only, do not change files. Answer precisely, naming the file and function for each answer:\n1. When the TUI builds its own runtime home, which environment variable names does it drop, and how is a name matched?\n2. If the root config.yaml has a `platforms:` block with a Telegram bot token, what ends up in the TUI home's config.yaml, and in which case is config.yaml not copied at all?\n3. What happens when someone runs `omh tui --isolated -p foo`? Give the exit code.\n4. When a user runs bare `omh` with no flag, where is the shared-or-own runtime decision made, and what does `omh tui` change about it?"
+}

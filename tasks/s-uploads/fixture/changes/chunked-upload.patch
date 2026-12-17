@@ -1,0 +1,39 @@
+--- a/uploads/store.py
++++ b/uploads/store.py
+@@ -1,14 +1,37 @@
+ import os
++import logging
+
+ UPLOAD_DIR = "/srv/uploads"
+ MAX_MB = 50
++CHUNK = 64 * 1024
++log = logging.getLogger(__name__)
+
+
+ def save(name: str, data: bytes) -> dict:
+     if len(data) > MAX_MB * 1024 * 1024:
+         return {"ok": False, "error": "too large"}
+     path = os.path.join(UPLOAD_DIR, os.path.basename(name))
+     with open(path, "wb") as fh:
+         fh.write(data)
+     return {"ok": True, "path": path}
++
++
++def save_stream(name: str, stream, size: int, subdir: str = "") -> dict:
++    """Save `size` bytes read from `stream` in CHUNK pieces, under an optional per-user subdir."""
++    if size > MAX_MB:
++        return {"ok": False, "error": "too large"}
++    target_dir = os.path.join(UPLOAD_DIR, subdir)
++    os.makedirs(target_dir, exist_ok=True)
++    path = os.path.join(target_dir, name)
++    fh = open(path, "wb")
++    try:
++        for _ in range(size // CHUNK):
++            piece = stream.read(CHUNK)
++            if not piece:
++                return {"ok": False, "error": "short read"}
++            fh.write(piece)
++        fh.close()
++    except Exception:
++        log.debug("upload failed for %s", name)
++    return {"ok": True, "path": path}

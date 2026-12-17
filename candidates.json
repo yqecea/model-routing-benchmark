@@ -1,0 +1,5 @@
+{
+ "_doc": "One entry per model under test. Key = short letter used in run ids. Add a new model here (e.g. a flash model) and rerun bin/setup_runs.py with --models.",
+ "H": {"name": "Gemini 4 Hydrogen high", "target": {"providerInstanceId": "antigravity", "model": "gemini-4-hydrogen", "options": {"thought_level": "high"}}},
+ "S": {"name": "SWE-2.1 high", "target": {"providerInstanceId": "acpRegistry_devin", "model": "swe-2-1-medium", "options": {"thought_level": "high"}}}
+}

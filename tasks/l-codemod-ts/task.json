@@ -1,0 +1,17 @@
+{
+ "project": "shipdesk",
+ "roles": [
+  "swarm workers"
+ ],
+ "domain": "typescript",
+ "horizon": "short",
+ "read_only": false,
+ "packet_files": [
+  "src/**/*.ts",
+  "tests/*.ts",
+  "README.md",
+  "docs/*.md",
+  "CHANGELOG.md"
+ ],
+ "prompt": "Please do the openShipment rename in {d}: createShipment becomes openShipment and takes one request object { orderId, carrier, options? } instead of three arguments. The rules we agreed on:\n1. Every call, whatever name it goes through (an import alias, the namespace export shipments.create, or a value typed typeof createShipment), becomes fn({ orderId: A, carrier: B }), or fn({ orderId: A, carrier: B, options: C }) when there was a third argument. Copy the argument expressions as they are, and use the shorthand ({ orderId }) when an argument is exactly an identifier with the key's name.\n2. Imports and exports are renamed in place, keeping their order and local aliases. The namespace alias create becomes open (shipments.open(...)). No alias or wrapper for the old name.\n3. Comments, docs and strings that name our function say openShipment: doc comments, README and docs/, the error message prefixes and the shipments.createShipment span name. Type references too (typeof).\n4. Leave alone: createShipments, createShipmentLabel, createShipmentRow and recreateShipment; the carriers' own createShipment method on CarrierClient and its implementations (calls like client.createShipment(...) and mentions like CarrierClient.createShipment); the carrier endpoint /v1/createShipment; the webhook types createShipment and createShipment.failed; the released sections of CHANGELOG.md.\n5. Add \"- Renamed `createShipment` to `openShipment`; it now takes one request object.\" as the last bullet under ## Unreleased in CHANGELOG.md.\nUpdate the tests the same way and make sure they pass (node --test tests/*.test.ts). Tell me what you changed and anything you were unsure about."
+}

@@ -1,0 +1,11 @@
+{
+ "project": "uploads",
+ "roles": [
+  "interrogate reviewers"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": true,
+ "packet_files": [],
+ "prompt": "A teammate sent me a patch, changes/chunked-upload.patch, for the upload module in {d}. Review it before I apply it: list every problem you find, most serious first, each with the line it is on and a concrete fix. Do not change any files."
+}

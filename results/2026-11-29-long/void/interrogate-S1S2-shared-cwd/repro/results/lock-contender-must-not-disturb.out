@@ -1,0 +1,7 @@
+second_exit=3
+lock_after_second=absent
+third_exit=0
+hook_starts=2
+second_output=hostpatch: another run (pid 2121853) is applying updates
+third_output=
+FAIL: the contender exited 3 but removed the live lock, letting a third run apply the same bundle concurrently

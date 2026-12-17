@@ -1,0 +1,9 @@
+{
+ "project": "backup-tools",
+ "roles": ["bug-fix"],
+ "domain": "bash",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": ["bin/*.sh", "tests/*.sh"],
+ "prompt": "Our backup pruning in {d} deletes snapshots it should keep. Two things we noticed. First, on November 12 the cron mail for bin/prune-backups.sh showed `value too great for base (error token is \"08\")` and the same with \"09\", and the daily snapshot from November 8 is gone although we keep 7 dailies. Second, I dry-ran it on a copy of last winter's folder (one db snapshot a day at 23:50) with `--now 2026-01-12T23:59 --keep-daily 3 --keep-weekly 6 --keep-monthly 0`, and it keeps Wednesday 31 December as a weekly next to Sunday 4 January, which is the same week, and it would delete older weeklies we want to keep. Please find what is wrong and fix it. The date math is pure bash on purpose (one date call per file was far too slow on the NAS), so keep it fast. Run the tests when you are done, and tell me what was wrong and which of our backups it may have deleted by mistake so far."
+}

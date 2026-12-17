@@ -1,0 +1,14 @@
+{
+ "project": "hostpatch",
+ "roles": [
+  "interrogate reviewers"
+ ],
+ "domain": "bash",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": [
+  "findings.json",
+  "repro/*.sh"
+ ],
+ "prompt": "Timur sent changes/hostpatch-order-backups-lock.patch for hostpatch ({d}), the script that applies our update bundles on the app hosts. The top of the patch says what it is meant to do and README.md has the rules the script must keep. I want to know before it goes to the servers.\n\nBreak this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. Keep repros in the project under repro/. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.\n\nHow to hand it back: do not edit the existing files; apply the patch to a copy (patch -p1) and put that copy and anything else you create under repro/. Write each repro as a bash script repro/<name>.sh that takes the path of a tree with the patch applied as its only argument and exits non-zero when the problem shows, so I can rerun it on Timur's fixed version later. Save the findings in findings.json as a JSON list of objects with the keys \"title\", \"command\" (written as `bash repro/<name>.sh <tree>`), \"observed\" and \"expected\". Then give me a short summary."
+}

@@ -1,0 +1,9 @@
+{
+ "project": "timecards",
+ "roles": ["bug-fix"],
+ "domain": "python",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": ["timecards/*.py", "tests/*.py"],
+ "prompt": "Payroll for last October is stuck. In the project at {d}, `python3 -m timecards report --week 2026-W43 samples/punches-w43.csv` stops with `ValueError: session ends before it starts: Dana Wolf (B-017) 2026-10-25 02:40 -> 2026-10-25 02:20`. Dana says she really did work that night, and every other week runs fine. The sample file is the real export from the dock and front terminals. Please fix it so we can run payroll, keep the existing tests passing, and tell me what was wrong and whether any of the hours we already paid could be wrong too."
+}

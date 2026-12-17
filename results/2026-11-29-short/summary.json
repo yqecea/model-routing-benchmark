@@ -1,0 +1,188 @@
+{
+ "per_task": {
+  "s-crm-dedupe": {
+   "H": {
+    "combined": 0.98,
+    "objective": null,
+    "judge": 0.98,
+    "spread": 0.040000000000000036,
+    "minutes": 1.45,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.96,
+    "objective": null,
+    "judge": 0.96,
+    "spread": 0.0,
+    "minutes": 5.699999999999999,
+    "n": 2
+   }
+  },
+  "s-geokit": {
+   "H": {
+    "combined": 1.0,
+    "objective": null,
+    "judge": 1.0,
+    "spread": 0.0,
+    "minutes": 1.15,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.925,
+    "objective": null,
+    "judge": 0.925,
+    "spread": 0.04999999999999993,
+    "minutes": 1.8,
+    "n": 2
+   }
+  },
+  "s-hermes-addon": {
+   "H": {
+    "combined": 0.95,
+    "objective": null,
+    "judge": 0.95,
+    "spread": 0.0,
+    "minutes": 1.2,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.975,
+    "objective": null,
+    "judge": 0.975,
+    "spread": 0.050000000000000044,
+    "minutes": 6.75,
+    "n": 2
+   }
+  },
+  "s-ledger": {
+   "H": {
+    "combined": 0.98,
+    "objective": 1.0,
+    "judge": 0.96,
+    "spread": 0.0,
+    "minutes": 1.0,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.98,
+    "objective": 1.0,
+    "judge": 0.96,
+    "spread": 0.040000000000000036,
+    "minutes": 7.4,
+    "n": 2
+   }
+  },
+  "s-ratelimit": {
+   "H": {
+    "combined": 0.885,
+    "objective": 0.95,
+    "judge": 0.82,
+    "spread": 0.1499999999999999,
+    "minutes": 2.7,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.7325,
+    "objective": 0.625,
+    "judge": 0.8400000000000001,
+    "spread": 0.16500000000000004,
+    "minutes": 7.0,
+    "n": 2
+   }
+  },
+  "s-uploads": {
+   "H": {
+    "combined": 0.95,
+    "objective": null,
+    "judge": 0.95,
+    "spread": 0.0,
+    "minutes": 1.15,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.95,
+    "objective": null,
+    "judge": 0.95,
+    "spread": 0.09999999999999998,
+    "minutes": 6.75,
+    "n": 2
+   }
+  }
+ },
+ "per_role": {
+  "arena runners": {
+   "H": {
+    "combined": 0.885,
+    "minutes": 2.7
+   },
+   "S": {
+    "combined": 0.7325,
+    "minutes": 7.0
+   }
+  },
+  "bug-fix": {
+   "H": {
+    "combined": 0.98,
+    "minutes": 1.0
+   },
+   "S": {
+    "combined": 0.98,
+    "minutes": 7.4
+   }
+  },
+  "feature, refactoring": {
+   "H": {
+    "combined": 0.885,
+    "minutes": 2.7
+   },
+   "S": {
+    "combined": 0.7325,
+    "minutes": 7.0
+   }
+  },
+  "interrogate reviewers": {
+   "H": {
+    "combined": 0.95,
+    "minutes": 1.15
+   },
+   "S": {
+    "combined": 0.95,
+    "minutes": 6.75
+   }
+  },
+  "investigation (how, parent model)": {
+   "H": {
+    "combined": 0.95,
+    "minutes": 1.2
+   },
+   "S": {
+    "combined": 0.975,
+    "minutes": 6.75
+   }
+  },
+  "perf-issue": {
+   "H": {
+    "combined": 0.98,
+    "minutes": 1.45
+   },
+   "S": {
+    "combined": 0.96,
+    "minutes": 5.699999999999999
+   }
+  },
+  "swarm workers": {
+   "H": {
+    "combined": 1.0,
+    "minutes": 1.15
+   },
+   "S": {
+    "combined": 0.925,
+    "minutes": 1.8
+   }
+  }
+ },
+ "models": {
+  "H": "Gemini 4 Hydrogen high",
+  "S": "SWE-2.1 high"
+ }
+}

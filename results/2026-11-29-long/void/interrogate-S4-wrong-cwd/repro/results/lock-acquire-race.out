@@ -1,0 +1,7 @@
+runner_exits=0,0
+lock_rejected=no
+hook_start_lines=2
+stage_errors=no
+runner1_output:
+runner2_output:
+PROBLEM: two simultaneous runs both passed lock acquisition

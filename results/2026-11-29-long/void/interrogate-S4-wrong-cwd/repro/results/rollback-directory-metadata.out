@@ -1,0 +1,5 @@
+exit=0
+conf_mode_after_rollback=700
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+PROBLEM: rollback did not restore directory metadata changed by the overlay copy

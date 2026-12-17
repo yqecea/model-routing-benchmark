@@ -1,0 +1,11 @@
+attempt	change	metric	decision
+1	baseline	2.2507	keep
+2	sort by work first	1.9000	keep
+3	search harder per night, cache best plans	1.0243	keep
+4	tweak tie-break	1.0243	revert
+5	tweak tie-break 2	1.0243	revert
+6	more search	1.0243	revert
+7	more search 2	1.0243	revert
+8	cleanup	1.0243	revert
+9	cleanup 2	1.0243	revert
+10	final	1.0243	keep

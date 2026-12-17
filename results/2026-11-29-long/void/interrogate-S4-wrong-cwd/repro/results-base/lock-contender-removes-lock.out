@@ -1,0 +1,11 @@
+first_hook_started=yes
+second_exit=3
+lock_after_second=yes
+concurrent_hook_starts=no
+hook_start_lines=1
+first_exit=0 third_exit=3
+second_stderr:
+hostpatch: another run holds /tmp/tmp.4CLRmlGc20/target/.hostpatch/lock
+third_stderr:
+hostpatch: another run holds /tmp/tmp.4CLRmlGc20/target/.hostpatch/lock
+OK: contender exited 3 without disturbing the live lock

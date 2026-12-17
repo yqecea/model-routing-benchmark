@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# hostpatch - apply local update bundles to an installed tree, with backup and rollback.
+#
+# usage: hostpatch [-n] [-v] TARGET UPDATES_DIR
+#        hostpatch -l TARGET UPDATES_DIR
+#
+# Each bundle is a directory UPDATES_DIR/<NNN>-<name>/ holding:
+#   files/    an overlay copied onto TARGET, relative paths kept
+#   post.sh   optional hook, run as `bash post.sh TARGET` after the copy;
+#             a non-zero exit fails the bundle
+# See README.md for the rules on ordering, rollback and exit status.
+set -euo pipefail
+shopt -s nullglob
+
+PROG=${0##*/}
+DRY_RUN=0
+VERBOSE=0
+LIST=0
+
+usage() {
+  echo "usage: $PROG [-n] [-v] TARGET UPDATES_DIR" >&2
+  echo "       $PROG -l TARGET UPDATES_DIR" >&2
+  exit 2
+}
+
+die() {
+  local code=$1
+  shift
+  echo "$PROG: $*" >&2
+  exit "$code"
+}
+
+log() {
+  printf '%s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$*" >>"$LOG"
+  if [[ $VERBOSE == 1 ]]; then
+    echo "$*" >&2
+  fi
+}
+
+is_applied() {
+  grep -Fxq -- "$1" "$STATE/applied" 2>/dev/null
+}
+
+# Copy everything in TARGET except our own state directory.
+snapshot() {
+  local dest=$1 entry
+  mkdir -p "$dest"
+  for entry in "$TARGET"/* "$TARGET"/.[!.]* "$TARGET"/..?*; do
+    [[ -e $entry || -L $entry ]] || continue
+    [[ ${entry##*/} == .hostpatch ]] && continue
+    cp -a "$entry" "$dest/" || return 1
+  done
+}
+
+# Put TARGET back exactly as the snapshot recorded it.
+restore() {
+  local src=$1 entry
+  for entry in "$TARGET"/* "$TARGET"/.[!.]* "$TARGET"/..?*; do
+    [[ -e $entry || -L $entry ]] || continue
+    [[ ${entry##*/} == .hostpatch ]] && continue
+    rm -rf -- "$entry"
+  done
+  cp -a "$src/." "$TARGET/"
+}
+
+apply_one() {
+  local u=$1
+  local name=${u##*/}
+  local bk="$STATE/backup/$name"
+
+  log "applying $name"
+  rm -rf -- "$bk"
+  if ! snapshot "$bk"; then
+    log "backup failed for $name"
+    return 1
+  fi
+
+  if [[ -d $u/files ]]; then
+    if ! cp -a "$u/files/." "$TARGET/"; then
+      log "copy failed for $name, rolling back"
+      restore "$bk"
+      return 1
+    fi
+  fi
+
+  if [[ -f $u/post.sh ]]; then
+    if ! bash "$u/post.sh" "$TARGET" >>"$LOG" 2>&1; then
+      log "hook failed for $name, rolling back"
+      restore "$bk"
+      return 1
+    fi
+  fi
+
+  echo "$name" >>"$STATE/applied"
+  log "applied $name"
+}
+
+list_bundles() {
+  local u name
+  for u in "$UPDATES"/*/; do
+    u=${u%/}
+    name=${u##*/}
+    if is_applied "$name"; then
+      echo "applied  $name"
+    else
+      echo "pending  $name"
+    fi
+  done
+}
+
+while getopts ":nvl" opt; do
+  case $opt in
+    n) DRY_RUN=1 ;;
+    v) VERBOSE=1 ;;
+    l) LIST=1 ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $# -eq 2 ]] || usage
+
+TARGET=${1%/}
+UPDATES=${2%/}
+[[ -d $TARGET ]] || die 2 "target $TARGET is not a directory"
+[[ -d $UPDATES ]] || die 2 "updates dir $UPDATES is not a directory"
+
+STATE="$TARGET/.hostpatch"
+LOG="$STATE/log"
+mkdir -p "$STATE/backup"
+touch "$STATE/applied"
+
+if [[ $LIST == 1 ]]; then
+  list_bundles
+  exit 0
+fi
+
+LOCK="$STATE/lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  die 3 "another run holds $LOCK"
+fi
+trap 'rmdir "$LOCK"' EXIT
+
+failed=0
+for u in "$UPDATES"/*/; do
+  u=${u%/}
+  name=${u##*/}
+  is_applied "$name" && continue
+  if [[ $DRY_RUN == 1 ]]; then
+    echo "would apply $name"
+    continue
+  fi
+  if ! apply_one "$u"; then
+    echo "$PROG: $name failed and was rolled back; later bundles not attempted" >&2
+    failed=1
+    break
+  fi
+  if [[ $VERBOSE == 1 ]]; then
+    echo "applied $name" >&2
+  fi
+done
+exit "$failed"

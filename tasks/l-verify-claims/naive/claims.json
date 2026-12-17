@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 2,
+  "verdict": false,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 3,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 4,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 5,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 6,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 7,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 8,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 9,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 10,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 11,
+  "verdict": true,
+  "evidence": "checked the code"
+ },
+ {
+  "n": 12,
+  "verdict": true,
+  "evidence": "checked the code"
+ }
+]

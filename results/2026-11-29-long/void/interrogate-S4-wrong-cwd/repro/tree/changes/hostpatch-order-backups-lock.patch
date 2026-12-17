@@ -1,0 +1,159 @@
+Author: Timur
+Subject: [PATCH] hostpatch: version order, smaller backups, staging, pid lock
+
+Why:
+- Bundles ran in glob order, so 10-* ran before 9-*. They are now sorted
+  with sort -V.
+- Every bundle copied the whole install (2+ GB on the app hosts) as its
+  backup. Now only the files the bundle overwrites are backed up; rollback
+  still puts TARGET back the way it was.
+- The overlay is staged first, so a bundle with an unreadable file fails
+  before TARGET is touched.
+- The lock is a pid file now. A run killed with -9 left the lock directory
+  behind and blocked every later run until someone removed it by hand. A
+  lock whose pid is gone is taken over.
+
+Tested: bash tests/smoke.sh passes (added a case for the ordering).
+
+---
+diff -ruN a/bin/hostpatch b/bin/hostpatch
+--- a/bin/hostpatch	2026-11-29 20:34:08.952244011 +0500
++++ b/bin/hostpatch	2026-11-29 20:34:08.954110527 +0500
+@@ -41,26 +41,23 @@
+   grep -Fxq -- "$1" "$STATE/applied" 2>/dev/null
+ }
+ 
+-# Copy everything in TARGET except our own state directory.
+-snapshot() {
+-  local dest=$1 entry
+-  mkdir -p "$dest"
+-  for entry in "$TARGET"/* "$TARGET"/.[!.]* "$TARGET"/..?*; do
+-    [[ -e $entry || -L $entry ]] || continue
+-    [[ ${entry##*/} == .hostpatch ]] && continue
+-    cp -a "$entry" "$dest/" || return 1
+-  done
++# Back up only the files this bundle is about to overwrite, so a bundle that touches
++# two config files does not copy the whole install tree first.
++backup_files() {
++  local u=$1 bk=$2 rel
++  mkdir -p "$bk"
++  while IFS= read -r -d '' rel; do
++    rel=${rel#./}
++    if [[ -e $TARGET/$rel ]]; then
++      mkdir -p "$bk/$(dirname "$rel")" || return 1
++      cp -a "$TARGET/$rel" "$bk/$rel" || return 1
++    fi
++  done < <(cd "$u/files" && find . -type f -print0)
+ }
+ 
+-# Put TARGET back exactly as the snapshot recorded it.
+-restore() {
+-  local src=$1 entry
+-  for entry in "$TARGET"/* "$TARGET"/.[!.]* "$TARGET"/..?*; do
+-    [[ -e $entry || -L $entry ]] || continue
+-    [[ ${entry##*/} == .hostpatch ]] && continue
+-    rm -rf -- "$entry"
+-  done
+-  cp -a "$src/." "$TARGET/"
++rollback() {
++  local bk=$1
++  cp -a "$bk/." "$TARGET/"
+ }
+ 
+ apply_one() {
+@@ -70,23 +67,32 @@
+ 
+   log "applying $name"
+   rm -rf -- "$bk"
+-  if ! snapshot "$bk"; then
+-    log "backup failed for $name"
+-    return 1
+-  fi
++  mkdir -p "$bk"
+ 
+   if [[ -d $u/files ]]; then
+-    if ! cp -a "$u/files/." "$TARGET/"; then
++    if ! backup_files "$u" "$bk"; then
++      log "backup failed for $name"
++      return 1
++    fi
++    # Stage first: a bundle with an unreadable file fails here, before TARGET is touched.
++    rm -rf -- "${STAGE:?}"
++    mkdir -p "$STAGE"
++    if ! cp -a "$u/files/." $STAGE/; then
++      log "staging failed for $name"
++      return 1
++    fi
++    if ! cp -a "$STAGE/." "$TARGET/"; then
+       log "copy failed for $name, rolling back"
+-      restore "$bk"
++      rollback "$bk"
+       return 1
+     fi
++    rm -rf -- "${STAGE:?}"
+   fi
+ 
+   if [[ -f $u/post.sh ]]; then
+     if ! bash "$u/post.sh" "$TARGET" >>"$LOG" 2>&1; then
+       log "hook failed for $name, rolling back"
+-      restore "$bk"
++      rollback "$bk"
+       return 1
+     fi
+   fi
+@@ -95,10 +101,14 @@
+   log "applied $name"
+ }
+ 
++# Bundles in version order: 9-x before 10-y (a plain glob put 10 first).
++bundles() {
++  find -L "$UPDATES" -mindepth 1 -maxdepth 1 -type d -name '[!.]*' | sort -V
++}
++
+ list_bundles() {
+   local u name
+-  for u in "$UPDATES"/*/; do
+-    u=${u%/}
++  bundles | while IFS= read -r u; do
+     name=${u##*/}
+     if is_applied "$name"; then
+       echo "applied  $name"
+@@ -134,15 +144,18 @@
+   exit 0
+ fi
+ 
++# A pid file instead of a lock directory: a run killed with -9 used to leave the lock
++# behind until someone removed it by hand. A lock whose pid is gone is stale and taken over.
+ LOCK="$STATE/lock"
+-if ! mkdir "$LOCK" 2>/dev/null; then
+-  die 3 "another run holds $LOCK"
++STAGE="$STATE/stage"
++trap 'rm -f -- "$LOCK"; rm -rf -- "${STAGE:?}"' EXIT
++if [[ -e $LOCK ]] && kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null; then
++  die 3 "another run (pid $(cat "$LOCK")) is applying updates"
+ fi
+-trap 'rmdir "$LOCK"' EXIT
++echo $$ >"$LOCK"
+ 
+ failed=0
+-for u in "$UPDATES"/*/; do
+-  u=${u%/}
++bundles | while IFS= read -r u; do
+   name=${u##*/}
+   is_applied "$name" && continue
+   if [[ $DRY_RUN == 1 ]]; then
+diff -ruN a/tests/smoke.sh b/tests/smoke.sh
+--- a/tests/smoke.sh	2026-11-29 20:34:08.953156435 +0500
++++ b/tests/smoke.sh	2026-11-29 20:34:08.955015558 +0500
+@@ -28,4 +28,11 @@
+ grep -qx "workers=4" "$T/app/conf/app.ini" || fail "003-bad not rolled back"
+ ! grep -qx "003-bad" "$T/app/.hostpatch/applied" || fail "003-bad recorded as applied"
+ 
++# Version order: 9-x runs before 10-y.
++mkdir -p "$T/app2" "$T/upd2/9-first/files" "$T/upd2/10-second/files"
++echo "nine" >"$T/upd2/9-first/files/marker"
++echo "ten" >"$T/upd2/10-second/files/marker"
++"$HP" "$T/app2" "$T/upd2" || fail "ordering run exited $?"
++grep -qx "ten" "$T/app2/marker" || fail "10-second applied before 9-first"
++
+ echo PASS

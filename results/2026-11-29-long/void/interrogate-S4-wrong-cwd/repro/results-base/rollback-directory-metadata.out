@@ -1,0 +1,5 @@
+exit=1
+conf_mode_after_rollback=755
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+OK: rollback restored directory metadata

@@ -1,0 +1,11 @@
+{
+ "project": "geokit",
+ "roles": [
+  "swarm workers"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": true,
+ "packet_files": [],
+ "prompt": "I am about to tag geokit 1.4.0 ({d}). For each numbered entry under 1.4.0 in CHANGELOG.md, check against the code whether it is actually true. Answer per entry with true or false and the evidence. Do not modify anything."
+}

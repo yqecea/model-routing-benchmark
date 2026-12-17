@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Grader calibration selfcheck (all 17 tasks)
+        run: python3 -m pme selfcheck
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Regenerate report tables
+        run: python3 -m pme report --write /tmp/tables.md && diff -u reports/tables.md /tmp/tables.md

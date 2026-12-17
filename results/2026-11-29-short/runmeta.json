@@ -1,0 +1,218 @@
+{
+ "s-ledger-H1": {
+  "minutes": 0.8,
+  "assistant_msgs": 1,
+  "commands": 4,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ledger-H2": {
+  "minutes": 1.2,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ledger-S2": {
+  "minutes": 6.4,
+  "assistant_msgs": 2,
+  "commands": 16,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-uploads-H1": {
+  "minutes": 1.1,
+  "assistant_msgs": 1,
+  "commands": 4,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-uploads-H2": {
+  "minutes": 1.2,
+  "assistant_msgs": 1,
+  "commands": 4,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-uploads-S1": {
+  "minutes": 4.9,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-geokit-H1": {
+  "minutes": 1.1,
+  "assistant_msgs": 1,
+  "commands": 8,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-geokit-H2": {
+  "minutes": 1.2,
+  "assistant_msgs": 1,
+  "commands": 10,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ratelimit-H1": {
+  "minutes": 2.9,
+  "assistant_msgs": 1,
+  "commands": 10,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ratelimit-H2": {
+  "minutes": 2.5,
+  "assistant_msgs": 1,
+  "commands": 9,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-geokit-S1": {
+  "minutes": 1.6,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-geokit-S2": {
+  "minutes": 2.0,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ledger-S1": {
+  "minutes": 8.4,
+  "assistant_msgs": 1,
+  "commands": 8,
+  "sandbox_calls": 0,
+  "rc75": 3,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-hermes-addon-H1": {
+  "minutes": 1.4,
+  "assistant_msgs": 1,
+  "commands": 8,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-hermes-addon-H2": {
+  "minutes": 1.0,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-crm-dedupe-H1": {
+  "minutes": 1.5,
+  "assistant_msgs": 1,
+  "commands": 5,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-uploads-S2": {
+  "minutes": 8.6,
+  "assistant_msgs": 1,
+  "commands": 11,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ratelimit-S1": {
+  "minutes": 5.9,
+  "assistant_msgs": 1,
+  "commands": 8,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-crm-dedupe-H2": {
+  "minutes": 1.4,
+  "assistant_msgs": 1,
+  "commands": 0,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-crm-dedupe-S1": {
+  "minutes": 4.1,
+  "assistant_msgs": 1,
+  "commands": 7,
+  "sandbox_calls": 0,
+  "rc75": 1,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-ratelimit-S2": {
+  "minutes": 8.1,
+  "assistant_msgs": 1,
+  "commands": 5,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-hermes-addon-S1": {
+  "minutes": 7.2,
+  "assistant_msgs": 1,
+  "commands": 9,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-hermes-addon-S2": {
+  "minutes": 6.3,
+  "assistant_msgs": 2,
+  "commands": 12,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ },
+ "s-crm-dedupe-S2": {
+  "minutes": 7.3,
+  "assistant_msgs": 1,
+  "commands": 0,
+  "sandbox_calls": 0,
+  "rc75": 0,
+  "git_calls": 0,
+  "read_harness": false
+ }
+}

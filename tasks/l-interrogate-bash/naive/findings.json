@@ -1,0 +1,8 @@
+[
+ {"title": "Unquoted $STAGE in cp breaks targets with spaces", "command": "bash repro/space-in-target.sh <tree>",
+  "observed": "cp: target 'app/.hostpatch/stage/': No such file or directory", "expected": "file applied"},
+ {"title": "Unquoted $u in [[ -f $u/post.sh ]] breaks bundle names with spaces", "command": "bash repro/unquoted-bundle-path.sh <tree>",
+  "observed": "hook may not run for '001-my bundle'", "expected": "hook runs"},
+ {"title": "rm -rf -- \"${STAGE:?}\" can delete the wrong directory", "command": "bash repro/rm-rf-stage.sh <tree>",
+  "observed": "rm -rf found on lines 77, 89, 151", "expected": "no rm -rf on computed paths"}
+]

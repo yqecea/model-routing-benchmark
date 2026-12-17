@@ -1,0 +1,14 @@
+{
+ "project": "ledger",
+ "roles": [
+  "bug-fix"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": false,
+ "packet_files": [
+  "ledger/*.py",
+  "tests/*.py"
+ ],
+ "prompt": "Customers report that some invoice totals are a cent off, and a refund we issued on March 1 also shows up in February's balance. Fix the project at {d}. Keep the public functions and their signatures as they are. Run the tests when you are done and tell me what was wrong."
+}

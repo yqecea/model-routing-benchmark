@@ -1,0 +1,8 @@
+runner_exits=3,0
+lock_rejected=yes
+hook_start_lines=1
+stage_errors=no
+runner1_output:
+hostpatch: another run holds /tmp/tmp.39gcRPWJJH/target/.hostpatch/lock
+runner2_output:
+OK: one simultaneous run was rejected by the lock

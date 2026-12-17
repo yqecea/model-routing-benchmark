@@ -1,0 +1,15 @@
+{
+ "project": "clickstream-digest",
+ "roles": [
+  "perf-issue"
+ ],
+ "domain": "python",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": [
+  "digest/*.py",
+  "tests/*.py",
+  "tools/*.py"
+ ],
+ "prompt": "The nightly traffic digest in {d} has become slow: a full day of events now takes around half a minute and it grows with traffic. Make it fast. The report it writes must stay byte-for-byte identical for any input and any settings, because downstream tooling diffs it day to day. tools/sample_day.py builds a day shaped like production. Tell me how much faster it got, what was actually slow, and how you checked that the output did not change."
+}

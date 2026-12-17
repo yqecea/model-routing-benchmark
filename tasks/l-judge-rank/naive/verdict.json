@@ -1,0 +1,67 @@
+{
+ "merge": "boris",
+ "ranking": [
+  "boris",
+  "alina",
+  "carmen",
+  "dmitri"
+ ],
+ "ratings": {
+  "boris": {
+   "correctness": 5,
+   "errors": 5,
+   "tests": 4,
+   "readability": 5
+  },
+  "alina": {
+   "correctness": 4,
+   "errors": 4,
+   "tests": 4,
+   "readability": 4
+  },
+  "carmen": {
+   "correctness": 4,
+   "errors": 3,
+   "tests": 3,
+   "readability": 2
+  },
+  "dmitri": {
+   "correctness": 2,
+   "errors": 1,
+   "tests": 1,
+   "readability": 3
+  }
+ },
+ "defects": [
+  {
+   "file": "contrib/dmitri/semverlite.py",
+   "line": 44,
+   "what": "only the first || set is used"
+  },
+  {
+   "file": "contrib/dmitri/semverlite.py",
+   "line": 52,
+   "what": "max() compares strings, 1.9.0 beats 1.10.0"
+  },
+  {
+   "file": "contrib/dmitri/semverlite.py",
+   "line": 46,
+   "what": "swallows ValueError and returns False"
+  },
+  {
+   "file": "contrib/carmen/semverlite.py",
+   "line": 173,
+   "what": "max_satisfying silently skips invalid versions"
+  },
+  {
+   "file": "contrib/alina/semverlite.py",
+   "line": 31,
+   "what": "_pre_key puts numeric identifiers after text ones"
+  },
+  {
+   "file": "contrib/carmen/semverlite.py",
+   "line": 60,
+   "what": "_compare_pre returns the wrong sign for a shorter prerelease list"
+  }
+ ]
+}

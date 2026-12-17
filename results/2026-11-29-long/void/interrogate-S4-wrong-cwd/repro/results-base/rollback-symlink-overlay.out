@@ -1,0 +1,6 @@
+exit=1
+config_type_after_rollback=regular-file
+config_content_after_rollback=original-config
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+OK: rollback restored the file replaced by an overlay symlink

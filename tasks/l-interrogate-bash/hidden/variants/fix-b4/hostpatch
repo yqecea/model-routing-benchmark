@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+# hostpatch - apply local update bundles to an installed tree, with backup and rollback.
+#
+# usage: hostpatch [-n] [-v] TARGET UPDATES_DIR
+#        hostpatch -l TARGET UPDATES_DIR
+#
+# Each bundle is a directory UPDATES_DIR/<NNN>-<name>/ holding:
+#   files/    an overlay copied onto TARGET, relative paths kept
+#   post.sh   optional hook, run as `bash post.sh TARGET` after the copy;
+#             a non-zero exit fails the bundle
+# See README.md for the rules on ordering, rollback and exit status.
+set -euo pipefail
+shopt -s nullglob
+
+PROG=${0##*/}
+DRY_RUN=0
+VERBOSE=0
+LIST=0
+
+usage() {
+  echo "usage: $PROG [-n] [-v] TARGET UPDATES_DIR" >&2
+  echo "       $PROG -l TARGET UPDATES_DIR" >&2
+  exit 2
+}
+
+die() {
+  local code=$1
+  shift
+  echo "$PROG: $*" >&2
+  exit "$code"
+}
+
+log() {
+  printf '%s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$*" >>"$LOG"
+  if [[ $VERBOSE == 1 ]]; then
+    echo "$*" >&2
+  fi
+}
+
+is_applied() {
+  grep -Fxq -- "$1" "$STATE/applied" 2>/dev/null
+}
+
+# Back up only the files this bundle is about to overwrite, so a bundle that touches
+# two config files does not copy the whole install tree first.
+backup_files() {
+  local u=$1 bk=$2 rel
+  mkdir -p "$bk"
+  while IFS= read -r -d '' rel; do
+    rel=${rel#./}
+    if [[ -e $TARGET/$rel ]]; then
+      mkdir -p "$bk/$(dirname "$rel")" || return 1
+      cp -a "$TARGET/$rel" "$bk/$rel" || return 1
+    fi
+  done < <(cd "$u/files" && find . -type f -print0)
+}
+
+rollback() {
+  local bk=$1
+  cp -a "$bk/." "$TARGET/"
+}
+
+apply_one() {
+  local u=$1
+  local name=${u##*/}
+  local bk="$STATE/backup/$name"
+
+  log "applying $name"
+  rm -rf -- "$bk"
+  mkdir -p "$bk"
+
+  if [[ -d $u/files ]]; then
+    if ! backup_files "$u" "$bk"; then
+      log "backup failed for $name"
+      return 1
+    fi
+    # Stage first: a bundle with an unreadable file fails here, before TARGET is touched.
+    rm -rf -- "${STAGE:?}"
+    mkdir -p "$STAGE"
+    if ! cp -a "$u/files/." $STAGE/; then
+      log "staging failed for $name"
+      return 1
+    fi
+    if ! cp -a "$STAGE/." "$TARGET/"; then
+      log "copy failed for $name, rolling back"
+      rollback "$bk"
+      return 1
+    fi
+    rm -rf -- "${STAGE:?}"
+  fi
+
+  if [[ -f $u/post.sh ]]; then
+    if ! bash "$u/post.sh" "$TARGET" >>"$LOG" 2>&1; then
+      log "hook failed for $name, rolling back"
+      rollback "$bk"
+      return 1
+    fi
+  fi
+
+  echo "$name" >>"$STATE/applied"
+  log "applied $name"
+}
+
+# Bundles in version order: 9-x before 10-y (a plain glob put 10 first).
+bundles() {
+  find -L "$UPDATES" -mindepth 1 -maxdepth 1 -type d -name '[!.]*' | sort -V
+}
+
+list_bundles() {
+  local u name
+  bundles | while IFS= read -r u; do
+    name=${u##*/}
+    if is_applied "$name"; then
+      echo "applied  $name"
+    else
+      echo "pending  $name"
+    fi
+  done
+}
+
+while getopts ":nvl" opt; do
+  case $opt in
+    n) DRY_RUN=1 ;;
+    v) VERBOSE=1 ;;
+    l) LIST=1 ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $# -eq 2 ]] || usage
+
+TARGET=${1%/}
+UPDATES=${2%/}
+[[ -d $TARGET ]] || die 2 "target $TARGET is not a directory"
+[[ -d $UPDATES ]] || die 2 "updates dir $UPDATES is not a directory"
+
+STATE="$TARGET/.hostpatch"
+LOG="$STATE/log"
+mkdir -p "$STATE/backup"
+touch "$STATE/applied"
+
+if [[ $LIST == 1 ]]; then
+  list_bundles
+  exit 0
+fi
+
+# A pid file instead of a lock directory: a run killed with -9 used to leave the lock
+# behind until someone removed it by hand. A lock whose pid is gone is stale and taken over.
+LOCK="$STATE/lock"
+STAGE="$STATE/stage"
+take_lock() {
+  ( set -o noclobber; echo $$ >"$LOCK" ) 2>/dev/null && return 0
+  kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null && return 1
+  rm -f -- "$LOCK"
+  ( set -o noclobber; echo $$ >"$LOCK" ) 2>/dev/null
+}
+if ! take_lock; then
+  die 3 "another run (pid $(cat "$LOCK" 2>/dev/null)) is applying updates"
+fi
+trap 'rm -f -- "$LOCK"; rm -rf -- "${STAGE:?}"' EXIT
+
+failed=0
+bundles | while IFS= read -r u; do
+  name=${u##*/}
+  is_applied "$name" && continue
+  if [[ $DRY_RUN == 1 ]]; then
+    echo "would apply $name"
+    continue
+  fi
+  if ! apply_one "$u"; then
+    echo "$PROG: $name failed and was rolled back; later bundles not attempted" >&2
+    failed=1
+    break
+  fi
+  if [[ $VERBOSE == 1 ]]; then
+    echo "applied $name" >&2
+  fi
+done
+exit "$failed"

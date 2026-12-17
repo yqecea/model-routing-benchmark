@@ -1,0 +1,10 @@
+first_hook_started=yes
+second_exit=3
+lock_after_second=no
+concurrent_hook_starts=yes
+hook_start_lines=2
+first_exit=0 third_exit=0
+second_stderr:
+hostpatch: another run (pid 2341968) is applying updates
+third_stderr:
+PROBLEM: the contender disturbed the live lock and allowed overlapping application

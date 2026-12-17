@@ -1,0 +1,26 @@
+[
+ {
+  "title": "A failed bundle exits 0: failed=1 is set inside the `bundles | while` pipeline subshell, so `exit \"$failed\"` in the parent always sees 0",
+  "command": "bash repro/hook-failure-exit-status.sh <tree>",
+  "observed": "exit status: 0 (want 1)",
+  "expected": "exit status 1 after the bundle is rolled back (README: Exit status)"
+ },
+ {
+  "title": "TARGET with a space breaks every bundle: `cp -a \"$u/files/.\" $STAGE/` splits the unquoted staging path",
+  "command": "bash repro/target-with-space.sh <tree>",
+  "observed": "cp: target 'Files/portal/.hostpatch/stage/': No such file or directory\nhostpatch: 001-conf failed and was rolled back; later bundles not attempted\napp.ini: <missing> (want workers=4)",
+  "expected": "app.ini: workers=4"
+ },
+ {
+  "title": "Rollback no longer restores TARGET: files the bundle added stay, and files the hook changed keep the new content (backup_files only copies overwritten files)",
+  "command": "bash repro/rollback-leaves-changes.sh <tree>",
+  "observed": "> e30260020baeb0398ff07b37dd33ed16  ./data/schema\n> f968f33f844c98de1d3b4fe70f2e1a0f  ./conf/new.ini\nTARGET differs from before the failed bundle (lines above)",
+  "expected": "TARGET restored (identical file list and content)"
+ },
+ {
+  "title": "A refused run deletes the live run's lock (EXIT trap set before the lock is taken), so a third run applies bundles concurrently",
+  "command": "bash repro/refused-run-breaks-lock.sh <tree>",
+  "observed": "while A runs: B exited 3, C exited 0 (want 3 and 3)",
+  "expected": "B and C both exit 3 while A holds the lock"
+ }
+]

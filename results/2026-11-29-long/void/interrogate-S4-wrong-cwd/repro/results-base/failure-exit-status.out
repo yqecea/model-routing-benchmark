@@ -1,0 +1,4 @@
+exit=1
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+OK: failed bundle exited 1

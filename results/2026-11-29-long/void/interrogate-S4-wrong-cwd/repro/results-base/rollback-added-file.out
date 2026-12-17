@@ -1,0 +1,5 @@
+exit=1
+added_present_after_rollback=no
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+OK: rollback removed the file added by the failed bundle

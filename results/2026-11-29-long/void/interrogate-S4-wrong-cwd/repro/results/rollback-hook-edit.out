@@ -1,0 +1,5 @@
+exit=0
+app_conf_after_rollback=hook-changed
+stderr:
+hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+PROBLEM: rollback did not undo the hook's edit to an existing file

@@ -1,0 +1,2 @@
+observed: newdir/added.txt still exists after the failing bundle was rolled back
+expected: files added by the failed bundle are removed

@@ -1,0 +1,242 @@
+{
+ "per_task": {
+  "l-bugfix-bash": {
+   "H": {
+    "combined": 0.95,
+    "objective": 1.0,
+    "judge": 0.8999999999999999,
+    "spread": 0.033333333333333326,
+    "minutes": 3.7,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.925,
+    "objective": 1.0,
+    "judge": 0.85,
+    "spread": 0.15000000000000002,
+    "minutes": 21.0,
+    "n": 2
+   }
+  },
+  "l-bugfix-py": {
+   "H": {
+    "combined": 0.9666666666666667,
+    "objective": 1.0,
+    "judge": 0.9333333333333333,
+    "spread": 0.0,
+    "minutes": 2.5,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.9583333333333333,
+    "objective": 1.0,
+    "judge": 0.9166666666666665,
+    "spread": 0.04999999999999993,
+    "minutes": 9.7,
+    "n": 2
+   }
+  },
+  "l-codemod-ts": {
+   "H": {
+    "combined": 0.9916666666666667,
+    "objective": 1.0,
+    "judge": 0.9833333333333333,
+    "spread": 0.01666666666666672,
+    "minutes": 1.7999999999999998,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.95,
+    "objective": 1.0,
+    "judge": 0.8999999999999999,
+    "spread": 0.033333333333333326,
+    "minutes": 6.6,
+    "n": 2
+   }
+  },
+  "l-feature-ts": {
+   "H": {
+    "combined": 0.9,
+    "objective": 1.0,
+    "judge": 0.8,
+    "spread": 0.0,
+    "minutes": 4.05,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.9666666666666666,
+    "objective": 1.0,
+    "judge": 0.9333333333333333,
+    "spread": 0.033333333333333326,
+    "minutes": 24.700000000000003,
+    "n": 2
+   }
+  },
+  "l-interrogate-bash": {
+   "H": {
+    "combined": 0.97,
+    "objective": 1.0,
+    "judge": 0.9400000000000001,
+    "spread": 0.05999999999999994,
+    "minutes": 3.8499999999999996,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.5599999999999999,
+    "objective": 0.5,
+    "judge": 0.62,
+    "spread": 0.7999999999999999,
+    "minutes": 19.5,
+    "n": 2
+   }
+  },
+  "l-judge-rank": {
+   "H": {
+    "combined": 0.86775,
+    "objective": 0.9355,
+    "judge": 0.8,
+    "spread": 0.01649999999999996,
+    "minutes": 2.6,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.96,
+    "objective": 1.0,
+    "judge": 0.9199999999999999,
+    "spread": 0.0,
+    "minutes": 11.8,
+    "n": 2
+   }
+  },
+  "l-memo-prose": {
+   "H": {
+    "combined": 0.8167500000000001,
+    "objective": 0.8335,
+    "judge": 0.8,
+    "spread": 0.033499999999999974,
+    "minutes": 1.15,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.8117500000000001,
+    "objective": 0.7835,
+    "judge": 0.8400000000000001,
+    "spread": 0.03649999999999998,
+    "minutes": 5.65,
+    "n": 2
+   }
+  },
+  "l-refactor-py": {
+   "H": {
+    "combined": 0.7655833333333334,
+    "objective": 0.8645,
+    "judge": 0.6666666666666667,
+    "spread": 0.020499999999999963,
+    "minutes": 5.05,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.9184166666666667,
+    "objective": 0.9035,
+    "judge": 0.9333333333333333,
+    "spread": 0.04683333333333328,
+    "minutes": 25.15,
+    "n": 2
+   }
+  },
+  "l-verify-claims": {
+   "H": {
+    "combined": 0.99,
+    "objective": 1.0,
+    "judge": 0.98,
+    "spread": 0.020000000000000018,
+    "minutes": 1.05,
+    "n": 2
+   },
+   "S": {
+    "combined": 0.93,
+    "objective": 1.0,
+    "judge": 0.8600000000000001,
+    "spread": 0.020000000000000018,
+    "minutes": 4.85,
+    "n": 2
+   }
+  }
+ },
+ "per_role": {
+  "arena cross-judge pool": {
+   "H": {
+    "combined": 0.86775,
+    "minutes": 2.6
+   },
+   "S": {
+    "combined": 0.96,
+    "minutes": 11.8
+   }
+  },
+  "arena runners": {
+   "H": {
+    "combined": 0.9,
+    "minutes": 4.05
+   },
+   "S": {
+    "combined": 0.9666666666666666,
+    "minutes": 24.700000000000003
+   }
+  },
+  "bug-fix": {
+   "H": {
+    "combined": 0.9583333333333333,
+    "minutes": 3.1
+   },
+   "S": {
+    "combined": 0.9416666666666667,
+    "minutes": 15.35
+   }
+  },
+  "feature, refactoring": {
+   "H": {
+    "combined": 0.8327916666666667,
+    "minutes": 4.55
+   },
+   "S": {
+    "combined": 0.9425416666666666,
+    "minutes": 24.925
+   }
+  },
+  "interrogate reviewers": {
+   "H": {
+    "combined": 0.97,
+    "minutes": 3.8499999999999996
+   },
+   "S": {
+    "combined": 0.5599999999999999,
+    "minutes": 19.5
+   }
+  },
+  "judgment and prose": {
+   "H": {
+    "combined": 0.8167500000000001,
+    "minutes": 1.15
+   },
+   "S": {
+    "combined": 0.8117500000000001,
+    "minutes": 5.65
+   }
+  },
+  "swarm workers": {
+   "H": {
+    "combined": 0.9908333333333333,
+    "minutes": 1.4249999999999998
+   },
+   "S": {
+    "combined": 0.94,
+    "minutes": 5.725
+   }
+  }
+ },
+ "models": {
+  "H": "Gemini 4 Hydrogen high",
+  "S": "SWE-2.1 high"
+ }
+}

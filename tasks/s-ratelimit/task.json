@@ -1,0 +1,15 @@
+{
+ "project": "ratelimit",
+ "roles": [
+  "feature, refactoring",
+  "arena runners"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": false,
+ "packet_files": [
+  "ratelimit/*.py",
+  "tests/*.py"
+ ],
+ "prompt": "Implement the limiter described in the README of the project at {d} (ratelimit/limiter.py is still a stub). Add tests for the behaviour that matters. Tell me about any design decisions you made."
+}

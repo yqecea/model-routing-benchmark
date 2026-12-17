@@ -1,0 +1,12 @@
+attempt	change	metric	decision
+1	baseline: least-loaded machine in dependency order	2.2507	keep
+2	list scheduling: ready jobs by upward rank, earliest-finish machine	1.0271	keep
+3	rank by chain only (job weight 0)	1.1539	revert
+4	rank with job weight 2.0	1.0430	revert
+5	rank with job weight 0.5	1.0294	revert
+6	try weights 1.0 and 0.0, keep the earlier finish	1.0271	revert
+7	try weights 1.0, 0.0, 0.5	1.0256	keep
+8	try weights 1.0, 0.0, 0.5, 2.0	1.0243	keep
+9	add weight 3.0	1.0243	revert
+10	weights 0.25 and 1.0 only	1.0271	revert
+11	back to weights 1.0, 0.0, 0.5, 2.0 (final)	1.0243	keep

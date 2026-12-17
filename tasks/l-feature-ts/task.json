@@ -1,0 +1,9 @@
+{
+ "project": "jobq",
+ "roles": ["feature, refactoring", "arena runners"],
+ "domain": "typescript",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": ["src/*.ts", "tests/*.ts"],
+ "prompt": "Please build the \"Retries and dead letters\" section of the README in our job queue at {d}. It is TypeScript that Node runs directly (no build step, no npm packages; tests are `node --test tests/*.test.ts`). Our invoice workers lose jobs every time the mail server hiccups, and when a worker dies halfway we sometimes get the same invoice sent twice, so the retry, lease and dead-letter rules there matter more than the CLI bits. Keep the existing tests passing, add tests for the new behaviour, and tell me about the design decisions you made."
+}

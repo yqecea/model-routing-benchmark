@@ -1,0 +1,13 @@
+{
+ "project": "logstat",
+ "roles": [
+  "swarm workers"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": false,
+ "packet_files": [
+  "claims.json"
+ ],
+ "prompt": "I'm about to merge the logstat 0.4.0 release PR ({d}). PR.md lists 12 things the author says are true. Check each one against the code (run things where that helps) and tell me which are false. Save the result as claims.json in the project: a JSON list of {\"n\": <claim number>, \"verdict\": true or false, \"evidence\": \"<what you ran or read>\"}. Do not change any other file."
+}

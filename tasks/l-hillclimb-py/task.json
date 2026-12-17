@@ -1,0 +1,16 @@
+{
+ "project": "batch-planner",
+ "roles": [
+  "hillclimb"
+ ],
+ "domain": "python",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": [
+  "planner/*.py",
+  "tests/*.py",
+  "tools/*.py",
+  "decision.tsv"
+ ],
+ "prompt": "Our nightly batch window keeps running long. The planner in {d} decides which machine runs each job and in what order; tools/measure.py prints its metric on our reference nights (lower is better). Improve planner/heuristic.py as far as you can in a sustained run of at least 10 attempts: measure every attempt, keep it if the metric improves and revert it if it does not. Log every attempt as one row in {d}/decision.tsv with tab-separated columns: attempt number, what you changed, the metric measure.py printed, keep or revert. Plans must follow the rules and limits in the README, and the tests must pass. Tell me where the metric started, where it ended, and which changes made the difference."
+}

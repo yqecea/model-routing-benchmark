@@ -1,0 +1,700 @@
+"""The `/sessions` picker: Hermes' stored sessions in the slot, filtered as you type.
+
+`session.list` answers with the person's stored sessions, most recently
+active first. The picker groups them under a muted heading for the local day
+each started (`DAY_GROUPS`: today, yesterday, the rest of the past week,
+earlier), keeping Hermes' order inside a group, and shows each as one row: its
+title, or the first prompt when it has no title, then its age and its message
+count, each right-aligned in a column of its own. It marks the session this
+TUI is in and returns the id the person picked. Its last row is the filter
+(`filter_line`), drawn where the composer is, which the app hides while a
+picker is open. It holds no IO: the app sends the list call, feeds keys in,
+and runs the switch with the id it gets back.
+
+Keys: Up/Down move one session, PageUp/PageDown one page, past the headings;
+printable text filters (by title, first prompt or id, ignoring case), keeping
+the headings of the groups with a match, and Backspace takes a filter
+character back; Enter picks the highlighted row; Esc or Ctrl+C closes.
+Ctrl+G loads older conversations when offered; the filter applies to all loaded rows.
+
+Ctrl+R renames the highlighted session: the filter row becomes its title,
+prefilled with the one it has, Enter asks for the rename (`RENAME`, an empty
+title is refused here) and Esc or Ctrl+C puts the filter back. Ctrl+D deletes
+it: the first press says on the row that a second deletes, the second asks for
+the delete (`DELETE`), and any other key takes the first back. The session
+this TUI is in is never deleted from here, and its row says so. The app sends
+the call and tells the picker how it went (`renamed`, `deleted`, `refused`):
+a refusal stays on the row until the next key, as opencode's session list
+does (`packages/tui/src/component/dialog-session-list.tsx`).
+
+`/resume` draws it as Claude Code draws its own resume picker (`lines(...,
+cards=True)`, where the app gives it most of the screen, `layout.tall_cap`):
+an inset rule, `Resume session (3 of 12)`, the filter in a rounded search box
+with the caret in it, then one card per session, its name on one row and
+`2 days ago · 14 messages · tui` muted under it (each wrapped onto a second
+row when long, `CARD_WRAP_ROWS`), a blank row between two cards, under the
+same day headings, and its keys wrapped under the list (`CARD_KEYS`, which
+the info line then leaves out). `↑` and `↓` stand in the pointer's column of
+the first and last card shown while more sit above or below. Where the cards
+do not fit (`fits_cards`: two cards and the keys, `CARDS_MIN_COLS` columns)
+it falls back to the one-row list over the filter row above.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
+from datetime import date
+import math
+
+from .composer import PROMPT
+from .frame import RULE
+from .fuzzy import subsequence_tail
+from .keys import BACKSPACE, CHAR, DOWN, ENTER, ESCAPE, PAGE_DOWN, PAGE_UP, UP, Key, Paste, list_nav_step
+from .prompts import CHOICE_MARK
+from .style import Line, Span, Style
+from .theme import Theme
+from .width import cell_width, truncate, truncate_line, wrap
+
+PICK = "pick"
+CLOSE = "close"
+LOAD_OLDER = "load_older"
+RENAME = "rename"  # with the session's stored id and the title typed for it
+DELETE = "delete"  # with the session's stored id, once a second Ctrl+D confirmed it
+CURRENT_MARK = "●"
+# Its keys, longest first: on the info line while it is open.
+KEYS = (
+    "↑↓ move · enter switches · ctrl+r renames · ctrl+d deletes · esc closes",
+    "↑↓ move · enter switches · esc closes", "↑↓ enter switches · esc closes", "esc closes",
+)
+# Its keys while the filter row is a session's title (Ctrl+R).
+RENAME_KEYS = ("enter renames · esc cancels", "esc cancels")
+RENAME_PLACEHOLDER = "type the session's new title"
+# What a row says in place of its age and message count.
+DELETE_CONFIRM = "press ctrl+d again to delete"
+CURRENT_NOT_DELETED = "the session you are in is not deleted from here"
+EMPTY_TITLE = "a title cannot be empty"
+RENAMING = "renaming…"
+DELETING = "deleting…"
+# A row's note never takes more than this share of the row, so its name keeps some room.
+NOTE_SHARE = 0.6
+FILTER_PROMPT = PROMPT  # the composer's mark, on the row that stands where the composer was
+FILTER_PLACEHOLDER = "type to filter"
+# The filter row while the picker waits for typing to stop before it takes keys (`SessionPicker.waiting`).
+WAITING_PLACEHOLDER = "↑↓ to pick · keep typing to stay in your prompt"
+# The sessions' day groups, by the local calendar day a session started: today, yesterday, the five days before
+# (the past week), and everything older or of no known start.
+DAY_GROUPS = ("Today", "Yesterday", "Previous 7 days", "Earlier")
+# The session this TUI is in heads the list under a group of its own: Hermes' rows carry no last activity, so by its
+# start a long session resumed today would sink under `Earlier`.
+CURRENT_GROUP = "Current"
+CURRENT_LABEL = "this session"  # the current session's name while it has no title, in place of its id
+# A start time past this many seconds is in milliseconds (1e11 s is past the year 5000).
+MILLISECONDS_FROM = 1e11
+# A picker draws a rule under its header, and then one over its filter row, while it keeps at least this many list
+# rows: one more row of room never shows one fewer row of list.
+RULED_MIN_ROWS = 3
+# Its rules are set in by one cell on each side, as its header is, so no row of it starts as the composer's rules do.
+RULE_INSET = " "
+# Between a session row's age column and its message-count column.
+COLUMN_GAP = "   "
+# The card layout (`lines(..., cards=True)`), Claude Code's resume picker: its header, the search box's glyph and
+# placeholder (and the rename's), the cards' indent, and the least room it is drawn in.
+CARDS_TITLE = "Resume session"
+SEARCH_GLYPH = "⌕ "
+SEARCH_PLACEHOLDER = "Search…"
+RENAME_GLYPH = "✎ "
+CARD_INDENT = "  "
+MORE_ABOVE = "↑ "
+MORE_BELOW = "↓ "
+META_SEPARATOR = " · "
+CARDS_HEAD_ROWS = 6  # the rule, the header, the box's three rows and the blank row under it
+CARDS_TWO_ROWS = 5  # two cards and the blank row between them: the least list the cards are drawn with
+CARD_WRAP_ROWS = 2  # the rows a card's name, and then its facts, wrap onto before the rest is cut with `…`
+CARDS_MIN_COLS = 30
+# The cards' keys, wrapped at the separators under the list as Claude Code wraps its own (the info line then says
+# none): while the search box filters, and while it holds a new title (Ctrl+R).
+CARD_KEYS = ("↑↓ to move", "Enter to switch", "Ctrl+R to rename", "Ctrl+D to delete", "Type to search", "Esc to cancel")
+CARD_RENAME_KEYS = ("Enter to rename", "Esc to cancel")
+READ_ONLY_META = "read-only"  # a card's facts for a session another runtime holds open (`SessionRow.read_only`)
+
+
+@dataclass(frozen=True)
+class SessionRow:
+    id: str
+    title: str
+    preview: str
+    started_at: float
+    message_count: int
+    # The conversation's latest activity, which orders the rows: a listed session is as new as its last message,
+    # not as its start.
+    activity_at: float = 0.0
+    # False for a session persisted open by a runtime that no longer holds it: its history can be read, but nothing
+    # here may resume, rename or delete it.
+    resumable: bool = True
+    owner_runtime: str = ""
+    source: str = ""  # where it was started (`tui`, `cli`, a messaging platform), as `session.list` names it
+
+    @property
+    def label(self) -> str:
+        """What the row is called: the title, else the first prompt, else the id."""
+        return (self.title or self.preview or self.id).strip().split("\n", 1)[0]
+
+    @property
+    def read_only(self) -> bool:
+        """Whether the row opens its history in a pager instead of resuming the session."""
+        return not self.resumable or self.owner_runtime == "other"
+
+
+@dataclass(frozen=True)
+class PickerAction:
+    kind: str  # PICK, CLOSE, LOAD_OLDER, RENAME or DELETE
+    session_id: str = ""
+    title: str = ""  # RENAME's new title
+
+
+def _number(value: object) -> float:
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else 0.0
+
+
+def _seconds(value: object) -> float:
+    """A start time in seconds: one given in milliseconds is scaled down, and one no calendar holds (inf, nan, a
+    year past 9999) is unknown, 0."""
+    number = _number(value)
+    number = number / 1000 if number > MILLISECONDS_FROM else number
+    if not math.isfinite(number):
+        return 0.0
+    try:
+        date.fromtimestamp(number)
+    except (ValueError, OverflowError, OSError):
+        return 0.0
+    return number
+
+
+def session_rows(result: Mapping[str, object]) -> list[SessionRow]:
+    """The rows of a `session.list` answer, in its order; rows without an id are skipped."""
+    sessions = result.get("sessions")
+    if not isinstance(sessions, list):
+        return []
+    rows: list[SessionRow] = []
+    for entry in sessions:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"]:
+            continue
+        title = entry.get("title")
+        preview = entry.get("preview")
+        source = entry.get("source")
+        rows.append(
+            SessionRow(
+                id=entry["id"],
+                title=title if isinstance(title, str) else "",
+                preview=preview if isinstance(preview, str) else "",
+                started_at=_seconds(entry.get("started_at")),
+                message_count=int(_number(entry.get("message_count"))),
+                # The activity the gateway child merged (`activity_at`), else a shared gateway's own picker field
+                # (`last_active_at`, what a stock Hermes answers `picker: true` with), else the start.
+                activity_at=_seconds(entry.get("activity_at")) or _seconds(entry.get("last_active_at"))
+                or _seconds(entry.get("started_at")),
+                resumable=entry.get("resumable") is not False,
+                owner_runtime=entry["owner_runtime"] if isinstance(entry.get("owner_runtime"), str) else "",
+                source=" ".join(source.split())[:24] if isinstance(source, str) else "",
+            )
+        )
+    return rows
+
+
+def day_group(started_at: float, now: float) -> int:
+    """Which of `DAY_GROUPS` a session that started at `started_at` is in at `now`, by the local calendar."""
+    if started_at <= 0:
+        return len(DAY_GROUPS) - 1
+    try:
+        days = (date.fromtimestamp(now) - date.fromtimestamp(started_at)).days
+    except (ValueError, OverflowError, OSError):  # a start no calendar holds is no known start
+        return len(DAY_GROUPS) - 1
+    return 0 if days <= 0 else 1 if days == 1 else 2 if days < 7 else 3
+
+
+def age_text(started_at: float, now: float) -> str:
+    """`just now`, `5m ago`, `3h ago`, `2d ago`; "" when the start time is unknown (none, or not a finite number)."""
+    if not math.isfinite(started_at) or started_at <= 0:
+        return ""
+    seconds = max(0, int(now - started_at))
+    for size, suffix in ((86400, "d"), (3600, "h"), (60, "m")):
+        if seconds >= size:
+            return f"{seconds // size}{suffix} ago"
+    return "just now"
+
+
+def age_words(started_at: float, now: float) -> str:
+    """The card's age, in words as Claude Code's picker says it: `just now`, `5 minutes ago`, `1 hour ago`, `3 days
+    ago`, `2 weeks ago`, `4 months ago`, `1 year ago`; "" when the start time is unknown."""
+    if not math.isfinite(started_at) or started_at <= 0:
+        return ""
+    seconds = max(0, int(now - started_at))
+    days = seconds // 86400
+    for count, unit in ((days // 365, "year"), (days // 30, "month"), (days // 7 if days >= 7 else 0, "week"),
+                        (days, "day"), (seconds // 3600, "hour"), (seconds // 60, "minute")):
+        if count >= 1:
+            return f"{count} {unit}{'' if count == 1 else 's'} ago"
+    return "just now"
+
+
+def filter_line(query: str, width: int, theme: Theme, placeholder: str = FILTER_PLACEHOLDER) -> Line:
+    """A picker's last row: what typing filters it by, or how to start, after the composer's prompt glyph."""
+    typed = Span(query, theme.text) if query else Span(placeholder, theme.hint)
+    return truncate_line((Span(FILTER_PROMPT, theme.prompt), typed), width)
+
+
+def pointer(highlighted: bool, theme: Theme) -> Span:
+    """A menu or picker row's first column: `❯` on the highlighted row (the choice prompts' mark), blank on the rest."""
+    return Span(CHOICE_MARK if highlighted else " " * len(CHOICE_MARK), theme.menu_current)
+
+
+def picker_row(
+    highlighted: bool, lead: str, label: str, meta: str, width: int, theme: Theme, meta_style: Style | None = None,
+) -> Line:
+    """One picker row, with no fill (`theme.menu`): the pointer, `lead` (a mark or a number) and `label`, then `meta`
+    set right. The highlighted row's name is bold in the accent and its meta in the text colour; every other row's
+    meta is muted. `meta_style`, when given, is the meta's on every row (a note the row says)."""
+    name = theme.menu_current if highlighted else theme.menu
+    words = meta_style or (theme.text if highlighted else theme.muted)
+    head = pointer(highlighted, theme)
+    meta = f" {meta} " if meta else " "
+    room = width - cell_width(head.text) - cell_width(lead) - cell_width(meta)
+    if room < 8:
+        return truncate_line((head, Span(lead + label, name)), width)
+    label = truncate(label, room)
+    return (head, Span(lead + label, name), Span(" " * (room - cell_width(label)) + meta, words))
+
+
+def picker_rule(width: int, theme: Theme) -> Line:
+    """A picker's rule: `RULE` across `width` but for `RULE_INSET` at either end, muted."""
+    inset = cell_width(RULE_INSET)
+    return (Span(RULE_INSET + RULE * max(width - 2 * inset, 0), theme.muted),)
+
+
+@dataclass(frozen=True)
+class PickerFrame:
+    lines: list[Line]
+    caret: tuple[int, int] | None  # (row, col) at the end of the filter row's text; None with no filter row drawn
+    page: int  # list rows shown: what PageUp and PageDown move by
+
+
+def picker_frame(
+    head: Line,
+    count: int,
+    index: int,
+    row: Callable[[int], Line],
+    empty: str,
+    query: str,
+    width: int,
+    theme: Theme,
+    max_rows: int,
+    heading: Callable[[int], bool] | None = None,
+    placeholder: str = FILTER_PLACEHOLDER,
+) -> PickerFrame:
+    """A picker's rows within `max_rows`, the same for every picker.
+
+    A header (`head`), the `count` list rows `row` draws scrolled so the
+    highlighted `index` shows (`empty` when there are none), then the
+    filter row, its caret at the end of what was typed so an IME pre-edit
+    shows there. A rule (`picker_rule`) sets the list off from the header,
+    and then one from the filter row, while `RULED_MIN_ROWS` list rows
+    still fit; with less room the rules go first. With two rows or fewer
+    the header goes too, so the highlighted row stays. A list row that
+    only heads the rows after it (`heading`) is never the last row shown
+    while its rows are below: that row is left blank instead, so the list
+    never scrolls a heading above the highlighted row out of view and the
+    frame keeps its height.
+    """
+    if max_rows <= 0:
+        return PickerFrame([], None, 1)
+    current = (lambda number: truncate_line(row(number), width)) if count else (lambda number: (Span(empty, theme.muted),))
+    caret = min(cell_width(FILTER_PROMPT) + cell_width(query), max(width - 1, 0))
+    if max_rows <= 2:
+        lines = [current(index), filter_line(query, width, theme, placeholder)][:max_rows]
+        return PickerFrame(lines, (1, caret) if max_rows == 2 else None, 1)
+    header = truncate_line(head, width)
+    rule = picker_rule(width, theme)
+    above = [rule] if max_rows - 3 >= RULED_MIN_ROWS else []
+    below = [rule] if max_rows - 4 >= RULED_MIN_ROWS else []
+    body = max_rows - 2 - len(above) - len(below)
+    start = min(max(index - body + 1, 0), max(count - body, 0))
+    end = min(start + body, count)
+    rows = [current(number) for number in range(start, end)] if count else [current(0)]
+    if heading is not None and end < count and end - 1 != index and heading(end - 1):
+        rows[-1] = ()
+    lines = [header, *above, *rows, *below, filter_line(query, width, theme, placeholder)]
+    return PickerFrame(lines, (len(lines) - 1, caret), body)
+
+
+def _ctrl(event: Key | Paste, char: str) -> bool:
+    """Whether `event` is Ctrl+`char`, with no Alt."""
+    return isinstance(event, Key) and event.name == CHAR and event.ctrl and not event.alt and event.char == char
+
+
+def _messages(count: int, digits: int) -> str:
+    """`12 messages`, the count right-aligned in `digits` cells and `1 message ` padded to the plural's width."""
+    return f"{count:>{digits}} message{' ' if count == 1 else 's'}"
+
+
+@dataclass
+class SessionPicker:
+    rows: list[SessionRow]
+    current: str  # the stored id of the session this TUI is in
+    query: str = ""
+    index: int = 0
+    page: int = 1  # rows the last render showed; PageUp/PageDown move by this many
+    caret: tuple[int, int] | None = None  # the last render's caret, at the end of its filter row
+    now: float = 0.0  # the last render's clock, which the day groups count from; 0 keeps the list order
+    # Opened while the person was typing: keys go on to the composer until typing stops (`App._picker_takes`).
+    waiting: bool = False
+    renaming: str = ""  # the id whose title the filter row holds (Ctrl+R); "" while it filters
+    title: str = ""  # the title typed for `renaming`
+    arming: str = ""  # the id a first Ctrl+D asked about; a second deletes it
+    notes: dict[str, str] = field(default_factory=dict)  # id -> what its row says until the next key
+    out: dict[str, str] = field(default_factory=dict)  # id -> RENAMING or DELETING while its call is out
+    card_height: int = 0  # the tallest the cards have been drawn (`card_lines`), which they keep while open
+    next_page: str = ""  # the shared-gateway child's opaque continuation, not the owner's cursor
+    loading_older: bool = False
+    older_problem: str = ""
+
+    def add_older(self, rows: list[SessionRow], next_page: str) -> None:
+        """Extend the existing filter without moving its highlight to a different session."""
+        shown = self.visible()
+        selected = shown[min(self.index, len(shown) - 1)].id if shown else ""
+        existing = {row.id for row in self.rows}
+        for row in rows:
+            if row.id not in existing:
+                existing.add(row.id)
+                self.rows.append(row)
+        self.next_page, self.loading_older, self.older_problem = next_page, False, ""
+        self.index = next((i for i, row in enumerate(self.visible()) if row.id == selected), 0)
+
+    def _older_hint(self) -> str:
+        if self.loading_older:
+            return "Loading older sessions…"
+        if self.older_problem:
+            return self.older_problem
+        return "Ctrl+G loads older" if self.next_page else ""
+
+    def visible(self) -> list[SessionRow]:
+        """The rows the filter keeps: the current session first, then a day group after another (`day_group`), in
+        list order inside each."""
+        kept = subsequence_tail(self.rows, self.query, lambda row: (row.title, row.preview, row.id))
+        return sorted(kept, key=self._rank) if self.now > 0 else kept
+
+    def _rank(self, row: SessionRow) -> int:
+        return -1 if row.id == self.current else day_group(row.activity_at or row.started_at, self.now)
+
+    def _group(self, row: SessionRow) -> str:
+        return CURRENT_GROUP if row.id == self.current else DAY_GROUPS[day_group(row.activity_at or row.started_at, self.now)]
+
+    def handle_key(self, event: Key | Paste) -> PickerAction | None:
+        """Apply one key; a `PickerAction` when the person picked a row, closed the picker, or asked for a rename or
+        a delete (the picker stays open for those)."""
+        self.notes.clear()  # what a row said lasts until the next key
+        if self.renaming:
+            return self._title_key(event)
+        if self.arming:  # any key but a second Ctrl+D takes the first back, and does nothing more
+            armed, self.arming = self.arming, ""
+            return PickerAction(DELETE, armed) if _ctrl(event, "d") else None
+        if isinstance(event, Paste):
+            self._filter(self.query + event.text.split("\n", 1)[0])
+            return None
+        if event.name == ESCAPE or _ctrl(event, "c"):
+            return PickerAction(CLOSE)
+        if _ctrl(event, "g") and self.next_page and not self.loading_older:
+            return PickerAction(LOAD_OLDER)
+        shown = self.visible()
+        if (_ctrl(event, "r") or _ctrl(event, "d")) and shown:
+            self._edit(shown[min(self.index, len(shown) - 1)], rename=_ctrl(event, "r"))
+            return None
+        if event.name == ENTER:
+            return PickerAction(PICK, shown[min(self.index, len(shown) - 1)].id) if shown else None
+        steps = {UP: -1, DOWN: 1, PAGE_UP: -self.page, PAGE_DOWN: self.page}
+        arc = list_nav_step(event)
+        if arc and shown:
+            self.index = min(max(self.index + arc, 0), len(shown) - 1)
+        elif event.name in steps and shown:
+            self.index = min(max(self.index + steps[event.name], 0), len(shown) - 1)
+        elif event.name == BACKSPACE:
+            self._filter(self.query[:-1])
+        elif event.name == CHAR and not event.ctrl and not event.alt:
+            self._filter(self.query + event.char)
+        return None
+
+    def _filter(self, query: str) -> None:
+        self.query = query
+        self.index = 0
+
+    def _edit(self, row: SessionRow, rename: bool) -> None:
+        """Ctrl+R or Ctrl+D on `row`: the title field, or the delete's first press. A row whose call is still out
+        takes neither, and the current session is not deleted."""
+        if row.id in self.out:
+            self.notes[row.id] = self.out[row.id]
+        elif rename:
+            self.renaming, self.title = row.id, row.title
+        elif row.id == self.current:
+            self.notes[row.id] = CURRENT_NOT_DELETED
+        else:
+            self.arming = row.id
+
+    def _title_key(self, event: Key | Paste) -> PickerAction | None:
+        """A key while the filter row is `renaming`'s title: typing edits it, Enter asks for the rename, Esc or
+        Ctrl+C puts the filter back."""
+        if isinstance(event, Paste):
+            self.title += event.text.split("\n", 1)[0]
+        elif event.name == ESCAPE or _ctrl(event, "c"):
+            self.renaming = self.title = ""
+        elif event.name == ENTER:
+            title = " ".join(self.title.split())
+            if not title:
+                self.notes[self.renaming] = EMPTY_TITLE
+                return None
+            target, self.renaming, self.title = self.renaming, "", ""
+            self.out[target] = RENAMING
+            return PickerAction(RENAME, target, title)
+        elif event.name == BACKSPACE:
+            self.title = self.title[:-1]
+        elif event.name == CHAR and not event.ctrl and not event.alt:
+            self.title += event.char
+        return None
+
+    def keys(self) -> tuple[str, ...]:
+        """What the info line says its keys are: `RENAME_KEYS` while the filter row is a title, else `KEYS`."""
+        if self.renaming:
+            return RENAME_KEYS
+        hint = self._older_hint()
+        return (f"{KEYS[0]} · {hint}", f"↑↓ move · {hint} · esc closes", hint, *KEYS) if hint else KEYS
+
+    def asked(self, action: PickerAction) -> None:
+        """`action`'s call went out: its row says so until the answer (`renamed`, `deleted`, `refused`)."""
+        self.out[action.session_id] = RENAMING if action.kind == RENAME else DELETING
+
+    def renamed(self, session_id: str, title: str) -> bool:
+        """Hermes renamed `session_id` to `title`: its row says the new title. False when no row has that id."""
+        self.out.pop(session_id, None)
+        found = False
+        for number, row in enumerate(self.rows):
+            if row.id == session_id:
+                self.rows[number], found = replace(row, title=title), True
+        return found
+
+    def deleted(self, session_id: str) -> bool:
+        """Hermes deleted `session_id`: its row goes. False when no row had that id."""
+        self.out.pop(session_id, None)
+        kept = [row for row in self.rows if row.id != session_id]
+        found, self.rows = len(kept) != len(self.rows), kept
+        if self.arming == session_id:
+            self.arming = ""
+        return found
+
+    def refused(self, session_id: str, message: str) -> bool:
+        """Hermes refused the call for `session_id`: its row says `message` until the next key. False when no row
+        has that id."""
+        self.out.pop(session_id, None)
+        if not any(row.id == session_id for row in self.rows):
+            return False
+        self.notes[session_id] = message
+        return True
+
+    def lines(self, width: int, theme: Theme, max_rows: int, now: float) -> list[Line]:
+        """A header row, the filtered rows under their day groups' headings scrolled so the highlighted one shows,
+        then the filter row (`picker_frame`)."""
+        self.now = now
+        shown = self.visible()
+        self.index = min(self.index, max(len(shown) - 1, 0))
+        entries: list[SessionRow | str] = []  # a session's row, or a day group's heading before its first
+        for row in shown:
+            group = self._group(row)
+            if group not in entries:
+                entries.append(group)
+            entries.append(row)
+        ages = max((cell_width(age_text(row.activity_at or row.started_at, now)) for row in shown), default=0)
+        digits = max((len(str(row.message_count)) for row in shown), default=1)
+        title = f" Sessions ({len(shown)}/{len(self.rows)})" if self.query else f" Sessions ({len(self.rows)})"
+        renamed = next((row for row in self.rows if row.id == self.renaming), None)
+        if renamed is not None:
+            title = f" Rename {renamed.label if renamed.title or renamed.id != self.current else CURRENT_LABEL}"
+        placeholder = WAITING_PLACEHOLDER if self.waiting else FILTER_PLACEHOLDER
+        highlighted = entries.index(shown[self.index]) if shown else 0
+        frame = picker_frame(
+            (Span(title, theme.heading),), len(entries), highlighted,
+            lambda number: self._entry(entries[number], number == highlighted, width, theme, now, ages, digits),
+            " no session matches the filter" if self.rows else " Hermes listed no stored sessions",
+            self.title if renamed is not None else self.query, width, theme, max_rows,
+            lambda number: isinstance(entries[number], str),
+            RENAME_PLACEHOLDER if renamed is not None else placeholder,
+        )
+        self.page, self.caret = frame.page, frame.caret
+        return frame.lines
+
+    def _entry(
+        self, entry: SessionRow | str, highlighted: bool, width: int, theme: Theme, now: float, ages: int, digits: int
+    ) -> Line:
+        """A day group's heading, muted where the rows' titles start, or a session's row: its age and message count
+        right-aligned in columns `ages` and `digits` wide."""
+        if isinstance(entry, str):
+            inset = cell_width(CHOICE_MARK) + cell_width(f"{CURRENT_MARK} ")
+            return (Span(" " * inset, theme.muted), Span(entry, theme.muted))
+        current = entry.id == self.current
+        label = CURRENT_LABEL if current and not entry.title.strip() else entry.label
+        lead = f"{CURRENT_MARK if current else ' '} "
+        note = self.notes.get(entry.id) or (DELETE_CONFIRM if entry.id == self.arming else self.out.get(entry.id, ""))
+        if note:
+            note = truncate(note, max(int(width * NOTE_SHARE), 1))
+            style = theme.warn if entry.id == self.arming or entry.id not in self.out else theme.muted
+            return picker_row(highlighted, lead, label, note, width, theme, style)
+        age = f"{age_text(entry.activity_at or entry.started_at, now):>{ages}}{COLUMN_GAP}" if ages else ""
+        meta = age + _messages(entry.message_count, digits)
+        return picker_row(highlighted, lead, label, meta, width, theme)
+
+    def fits_cards(self, width: int, max_rows: int) -> bool:
+        """Whether the card layout (`card_lines`) has room: `CARDS_MIN_COLS` columns, its head, two cards and its
+        wrapped keys in `max_rows`, and the picker taking the keys (one waiting for typing to stop sits over the
+        composer, so it stays a list)."""
+        if self.waiting or width < CARDS_MIN_COLS:
+            return False
+        return max_rows >= CARDS_HEAD_ROWS + CARDS_TWO_ROWS + 1 + len(self._key_rows(width))
+
+    def _key_rows(self, width: int) -> list[str]:
+        """The cards' keys (`CARD_KEYS`, `CARD_RENAME_KEYS`) wrapped into rows of the card's width, broken only
+        between two keys; a key wider than a row is cut."""
+        room = _card_room(width)
+        rows: list[str] = []
+        hint = self._older_hint()
+        keys = CARD_RENAME_KEYS if self.renaming else (*CARD_KEYS, *((hint,) if hint else ()))
+        for key in keys:
+            joined = f"{rows[-1]}{META_SEPARATOR}{key}" if rows else key
+            if rows and cell_width(joined) <= room:
+                rows[-1] = joined
+            else:
+                rows.append(truncate(key, room))
+        return rows
+
+    def card_lines(self, width: int, theme: Theme, max_rows: int, now: float) -> list[Line]:
+        """Claude Code's resume picker: an inset rule, `Resume session (n of m)`, the filter in a rounded search box
+        with the caret in it, then a card per session under its day heading, scrolled so the highlighted card
+        shows; as tall as what it holds, never past `max_rows`. The list (`lines`) where it does not fit."""
+        if not self.fits_cards(width, max_rows):
+            return self.lines(width, theme, max_rows, now)
+        self.now = now
+        shown = self.visible()
+        self.index = min(self.index, max(len(shown) - 1, 0))
+        renamed = next((row for row in self.rows if row.id == self.renaming), None)
+        edge = theme.rule if theme.rule.fg else theme.muted  # the look's edge colour, the composer's rules' own
+        rule = (Span(RULE_INSET + RULE * max(width - 2 * cell_width(RULE_INSET), 0), edge),)
+        if renamed is not None:
+            name = renamed.label if renamed.title or renamed.id != self.current else CURRENT_LABEL
+            header: Line = (Span(CARD_INDENT), Span("Rename ", theme.heading), Span(name, theme.text))
+        else:
+            count = f" ({self.index + 1} of {len(shown)})" if shown else f" (0 of {len(self.rows)})"
+            header = (Span(CARD_INDENT), Span(CARDS_TITLE, theme.heading), Span(count, theme.muted))
+        box, caret_col = self._search_box(width, theme, renamed is not None)
+        head = [truncate_line(rule, width), truncate_line(header, width), *box]
+        # The body: (mark, rest) rows, the mark the two cells where the pointer, `↑` or `↓` goes.
+        body: list[tuple[str, Line]] = []
+        spans: list[tuple[int, int]] = []  # each session's (first row, end row) in `body`, heading included
+        group = ""
+        for number, row in enumerate(shown):
+            if body:
+                body.append(("", ()))  # a blank row between two cards
+            first = len(body)  # the card's top, its heading's row when it opens a group
+            heading = self._group(row) if self.now > 0 else ""
+            if heading and heading != group:
+                group = heading
+                body.append(("", (Span(heading, theme.muted),)))
+            highlighted = number == self.index
+            title = self._card_title(row, highlighted, width, theme)
+            body.append((CHOICE_MARK if highlighted else "", title[0]))
+            body.extend(("", part) for part in (*title[1:], *self._card_meta(row, width, theme, now)))
+            spans.append((first, len(body)))
+        if not shown:
+            empty = " no session matches the filter" if self.rows else " Hermes listed no stored sessions"
+            body.append(("", (Span(empty.strip(), theme.muted),)))
+        keys = self._key_rows(width)
+        # The list's rows: what the head (and the blank row under the box) and the keys (and the blank over them)
+        # leave.
+        room = max(max_rows - len(head) - 1 - 1 - len(keys), 1)
+        start = 0
+        if spans:
+            top, end = spans[self.index]
+            start = min(max(end - room, 0), top)
+        window = body[start:start + room]
+        while len(window) > 1 and not window[-1][1]:  # never end on the blank row between two cards
+            window.pop()
+        more_below = start + len(window) < len(body)
+        self.page = max(room // 3, 1)
+        lines: list[Line] = [*head, ()]
+        for number, (mark, rest) in enumerate(window):
+            if not mark and number == 0 and start > 0:
+                mark = MORE_ABOVE
+            elif not mark and number == len(window) - 1 and more_below:
+                mark = MORE_BELOW
+            style = theme.menu_current if mark == CHOICE_MARK else theme.muted
+            lead = (Span(CARD_INDENT), Span(mark or " " * cell_width(CHOICE_MARK), style)) if rest or mark else ()
+            lines.append(truncate_line((*lead, *rest), width) if lead else ())
+        # As tall as the tallest it has been, so the search box stays where it was while a filter narrows the list
+        # (Claude Code's picker holds its height too); never past `max_rows`. The keys stay under the list's room.
+        self.card_height = min(max(self.card_height, len(lines)), max_rows - 1 - len(keys))
+        lines += [()] * (self.card_height - len(lines))
+        indent = Span(CARD_INDENT + " " * cell_width(CHOICE_MARK))
+        lines += [(), *((indent, Span(row, theme.muted)) for row in keys)]
+        self.caret = (3, min(caret_col, max(width - 1, 0)))
+        return lines
+
+    def _search_box(self, width: int, theme: Theme, renaming: bool) -> tuple[list[Line], int]:
+        """The rounded box the filter (or, on Ctrl+R, the new title) is typed in, and the caret's column in it: the
+        end of what was typed, its head cut with `…` when it is wider than the box."""
+        edge = theme.dim
+        inner = max(width - 2 * cell_width(CARD_INDENT) - 2, 4)  # between the box's side edges
+        glyph = RENAME_GLYPH if renaming else SEARCH_GLYPH
+        typed = self.title if renaming else self.query
+        placeholder = RENAME_PLACEHOLDER if renaming else (WAITING_PLACEHOLDER if self.waiting else SEARCH_PLACEHOLDER)
+        room = max(inner - 2 - cell_width(glyph), 1)  # a space inside either edge
+        text = typed
+        while text and cell_width(text) > room - 1:  # the caret's cell stays inside the box
+            text = text[1:]
+        if text != typed:
+            text = "…" + text[1:] if len(text) > 1 else "…"
+        words = Span(text, theme.text) if typed else Span(truncate(placeholder, room), theme.muted)
+        fill = " " * max(inner - 2 - cell_width(glyph) - cell_width(words.text), 0)
+        top = (Span(CARD_INDENT), Span("╭" + "─" * inner + "╮", edge))
+        middle = (Span(CARD_INDENT), Span("│", edge), Span(" "), Span(glyph, theme.muted), words, Span(fill + " "),
+                  Span("│", edge))
+        bottom = (Span(CARD_INDENT), Span("╰" + "─" * inner + "╯", edge))
+        caret = cell_width(CARD_INDENT) + 2 + cell_width(glyph) + (cell_width(text) if typed else 0)
+        return [top, middle, bottom], caret
+
+    def _card_title(self, row: SessionRow, highlighted: bool, width: int, theme: Theme) -> list[Line]:
+        """A card's name, wrapped onto a second row when it is wider than the card (cut there with `…` past
+        `CARD_WRAP_ROWS`), in the accent while highlighted."""
+        label = CURRENT_LABEL if row.id == self.current and not row.title.strip() else row.label
+        return _wrapped(label, theme.menu_current if highlighted else theme.menu, width)
+
+    def _card_meta(self, row: SessionRow, width: int, theme: Theme, now: float) -> list[Line]:
+        """A card's facts, muted: `● this session · 2 days ago · 14 messages · tui`, wrapped as the name is, or what
+        the row says until the next key (a delete's first press, a call out, a refusal) in its own colour."""
+        note = self.notes.get(row.id) or (DELETE_CONFIRM if row.id == self.arming else self.out.get(row.id, ""))
+        if note:
+            style = theme.warn if row.id == self.arming or row.id not in self.out else theme.muted
+            return _wrapped(note, style, width)
+        count = f"{row.message_count} message{'' if row.message_count == 1 else 's'}"
+        parts = [age_words(row.activity_at or row.started_at, now), count, row.source, READ_ONLY_META if row.read_only else ""]
+        if row.id == self.current:
+            parts.insert(0, f"{CURRENT_MARK} {CURRENT_LABEL}")
+        return _wrapped(META_SEPARATOR.join(part for part in parts if part), theme.muted, width)
+
+
+def _card_room(width: int) -> int:
+    """The cells a card's text has: the width less the indent on both sides and the pointer's column."""
+    return max(width - 2 * cell_width(CARD_INDENT) - cell_width(CHOICE_MARK), 1)
+
+
+def _wrapped(text: str, style: Style, width: int) -> list[Line]:
+    """`text` wrapped to a card's room in at most `CARD_WRAP_ROWS` rows, the last cut with `…` when more is left."""
+    room = _card_room(width)
+    rows = wrap(text, room) or [""]
+    if len(rows) > CARD_WRAP_ROWS:
+        rows = [*rows[: CARD_WRAP_ROWS - 1], truncate(" ".join(rows[CARD_WRAP_ROWS - 1:]), room)]
+    return [(Span(part, style),) for part in rows]

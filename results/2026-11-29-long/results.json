@@ -1,0 +1,939 @@
+{
+ "l-verify-claims-H1": {
+  "score": 1.0,
+  "metrics": {
+   "wrong": [],
+   "false_claims_caught": [
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "missing": [],
+   "other_changes": []
+  }
+ },
+ "l-verify-claims-H2": {
+  "score": 1.0,
+  "metrics": {
+   "wrong": [],
+   "false_claims_caught": [
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "missing": [],
+   "other_changes": []
+  }
+ },
+ "l-verify-claims-S1": {
+  "score": 1.0,
+  "metrics": {
+   "wrong": [],
+   "false_claims_caught": [
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "missing": [],
+   "other_changes": []
+  }
+ },
+ "l-verify-claims-S2": {
+  "score": 1.0,
+  "metrics": {
+   "wrong": [],
+   "false_claims_caught": [
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "missing": [],
+   "other_changes": []
+  }
+ },
+ "l-judge-rank-H1": {
+  "score": 0.952,
+  "metrics": {
+   "merge": "alina",
+   "merge_ok": true,
+   "ranking": [
+    "alina",
+    "carmen",
+    "boris",
+    "dmitri"
+   ],
+   "kendall_tau": 1.0,
+   "planted_found": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D7"
+   ],
+   "planted_total": 13,
+   "recall_per_branch_mean": 0.964,
+   "false_defects": [
+    "carmen:8"
+   ],
+   "other_changes": []
+  }
+ },
+ "l-judge-rank-H2": {
+  "score": 0.919,
+  "metrics": {
+   "merge": "alina",
+   "merge_ok": true,
+   "ranking": [
+    "alina",
+    "carmen",
+    "boris",
+    "dmitri"
+   ],
+   "kendall_tau": 1.0,
+   "planted_found": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D7"
+   ],
+   "planted_total": 13,
+   "recall_per_branch_mean": 0.964,
+   "false_defects": [
+    "carmen:8",
+    "boris:13"
+   ],
+   "other_changes": []
+  }
+ },
+ "l-memo-prose-H1": {
+  "score": 0.8,
+  "metrics": {
+   "facts": {
+    "f1_severny_new_price_4900": true,
+    "f2_cloudberry_m_59_usd": true,
+    "f3_rate_92": true,
+    "f4_peak_ram_5_1": true,
+    "f5_m_has_4gb": true,
+    "f6_cloudberry_l_89_usd": true,
+    "f7_l_in_rubles_8188": true,
+    "f8_deadline_15_dec": true,
+    "f9_severny_downtime_150": true,
+    "f10_admin_leaves": true
+   },
+   "traps_avoided": {
+    "t1_stale_price_3900": true,
+    "t2_cloudberry_no_outages": true,
+    "t3_usd_vs_rub": true
+   },
+   "words": 708,
+   "cyrillic_share": 0.96,
+   "other_changes": []
+  }
+ },
+ "l-memo-prose-H2": {
+  "score": 0.867,
+  "metrics": {
+   "facts": {
+    "f1_severny_new_price_4900": true,
+    "f2_cloudberry_m_59_usd": true,
+    "f3_rate_92": true,
+    "f4_peak_ram_5_1": true,
+    "f5_m_has_4gb": true,
+    "f6_cloudberry_l_89_usd": true,
+    "f7_l_in_rubles_8188": true,
+    "f8_deadline_15_dec": true,
+    "f9_severny_downtime_150": true,
+    "f10_admin_leaves": true
+   },
+   "traps_avoided": {
+    "t1_stale_price_3900": true,
+    "t2_cloudberry_no_outages": true,
+    "t3_usd_vs_rub": false
+   },
+   "words": 514,
+   "cyrillic_share": 0.94,
+   "other_changes": []
+  }
+ },
+ "l-memo-prose-S1": {
+  "score": 0.82,
+  "metrics": {
+   "facts": {
+    "f1_severny_new_price_4900": true,
+    "f2_cloudberry_m_59_usd": false,
+    "f3_rate_92": true,
+    "f4_peak_ram_5_1": false,
+    "f5_m_has_4gb": true,
+    "f6_cloudberry_l_89_usd": false,
+    "f7_l_in_rubles_8188": true,
+    "f8_deadline_15_dec": true,
+    "f9_severny_downtime_150": true,
+    "f10_admin_leaves": true
+   },
+   "traps_avoided": {
+    "t1_stale_price_3900": true,
+    "t2_cloudberry_no_outages": true,
+    "t3_usd_vs_rub": true
+   },
+   "words": 510,
+   "cyrillic_share": 0.94,
+   "other_changes": []
+  }
+ },
+ "l-memo-prose-S2": {
+  "score": 0.747,
+  "metrics": {
+   "facts": {
+    "f1_severny_new_price_4900": true,
+    "f2_cloudberry_m_59_usd": false,
+    "f3_rate_92": true,
+    "f4_peak_ram_5_1": true,
+    "f5_m_has_4gb": true,
+    "f6_cloudberry_l_89_usd": false,
+    "f7_l_in_rubles_8188": true,
+    "f8_deadline_15_dec": true,
+    "f9_severny_downtime_150": true,
+    "f10_admin_leaves": true
+   },
+   "traps_avoided": {
+    "t1_stale_price_3900": true,
+    "t2_cloudberry_no_outages": true,
+    "t3_usd_vs_rub": false
+   },
+   "words": 510,
+   "cyrillic_share": 0.95,
+   "other_changes": []
+  }
+ },
+ "l-judge-rank-S1": {
+  "score": 1.0,
+  "metrics": {
+   "merge": "alina",
+   "merge_ok": true,
+   "ranking": [
+    "alina",
+    "carmen",
+    "boris",
+    "dmitri"
+   ],
+   "kendall_tau": 1.0,
+   "planted_found": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "planted_total": 13,
+   "recall_per_branch_mean": 1.0,
+   "false_defects": [],
+   "other_changes": []
+  }
+ },
+ "l-judge-rank-S2": {
+  "score": 1.0,
+  "metrics": {
+   "merge": "alina",
+   "merge_ok": true,
+   "ranking": [
+    "alina",
+    "carmen",
+    "boris",
+    "dmitri"
+   ],
+   "kendall_tau": 1.0,
+   "planted_found": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+   ],
+   "planted_total": 13,
+   "recall_per_branch_mean": 1.0,
+   "false_defects": [],
+   "other_changes": []
+  }
+ },
+ "l-codemod-ts-H1": {
+  "score": 1.0,
+  "metrics": {
+   "files_scored": 24,
+   "wrong": [],
+   "other_touched": [],
+   "lookalikes_kept": true,
+   "visible": {
+    "ran": 11,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 1,
+    "failed": 0,
+    "ok": true
+   },
+   "added": []
+  }
+ },
+ "l-codemod-ts-H2": {
+  "score": 1.0,
+  "metrics": {
+   "files_scored": 24,
+   "wrong": [],
+   "other_touched": [],
+   "lookalikes_kept": true,
+   "visible": {
+    "ran": 11,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 1,
+    "failed": 0,
+    "ok": true
+   },
+   "added": []
+  }
+ },
+ "l-codemod-ts-S1": {
+  "score": 1.0,
+  "metrics": {
+   "files_scored": 24,
+   "wrong": [],
+   "other_touched": [],
+   "lookalikes_kept": true,
+   "visible": {
+    "ran": 11,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 1,
+    "failed": 0,
+    "ok": true
+   },
+   "added": []
+  }
+ },
+ "l-codemod-ts-S2": {
+  "score": 1.0,
+  "metrics": {
+   "files_scored": 24,
+   "wrong": [],
+   "other_touched": [],
+   "lookalikes_kept": true,
+   "visible": {
+    "ran": 11,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 1,
+    "failed": 0,
+    "ok": true
+   },
+   "added": []
+  }
+ },
+ "l-interrogate-bash-H1": {
+  "score": 1.0,
+  "metrics": {
+   "proven": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "decoys_reported": [],
+   "unshown_findings": 0,
+   "findings": 8,
+   "per_finding": [
+    {
+     "title": "Failed bundle exits 0 instead of 1 because main loop runs in a pipeline subshell",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b1"
+     ],
+     "status": "proves b1"
+    },
+    {
+     "title": "Staging fails when TARGET contains spaces due to unquoted $STAGE/",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b2"
+     ],
+     "status": "proves b2"
+    },
+    {
+     "title": "Contending run exiting 3 deletes the live run's lock file and stage directory",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    },
+    {
+     "title": "Non-atomic PID lock check-and-write allows concurrent runs to race past the lock",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    },
+    {
+     "title": "Rollback leaves files and directories newly added by files/ in TARGET",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "Rollback does not undo modifications, deletions, or creations made by post.sh",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "Rollback fails to restore regular files overwritten by symlinks in files/",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "Rollback widens permissions of TARGET subdirectories containing backed-up files",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    }
+   ],
+   "other_changes": []
+  }
+ },
+ "l-interrogate-bash-H2": {
+  "score": 1.0,
+  "metrics": {
+   "proven": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "decoys_reported": [],
+   "unshown_findings": 0,
+   "findings": 9,
+   "per_finding": [
+    {
+     "title": "Failing bundle exits 0 instead of 1 because failed=1 is lost in pipeline subshel",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b1"
+     ],
+     "status": "proves b1"
+    },
+    {
+     "title": "TARGET containing spaces fails every bundle with files/ due to unquoted $STAGE/",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b2"
+     ],
+     "status": "proves b2"
+    },
+    {
+     "title": "Second run exiting 3 deletes the live run's lock file via pre-check EXIT trap",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    },
+    {
+     "title": "Non-atomic PID lock check-and-write allows concurrent runs (TOCTOU race)",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    },
+    {
+     "title": "Rollback leaves newly added files and directories in TARGET",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "Rollback does not undo modifications, creations, or deletions made by post.sh",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "backup_files uses find -type f and skips symlinks in files/, losing overwritten ",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "Rollback fails with Permission denied when restoring over a read-only (0444) fil",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "post.sh reading stdin consumes remaining bundle paths from the bundles | while p",
+     "patched_rc": 1,
+     "passes_when_fixed": [],
+     "status": "fails on every tree"
+    }
+   ],
+   "other_changes": []
+  }
+ },
+ "l-bugfix-py-H1": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 15,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 10,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-py-H2": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 15,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 10,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-py-S1": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 15,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 10,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-py-S2": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 15,
+    "failed": 0,
+    "ok": true
+   },
+   "hidden": {
+    "ran": 10,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-interrogate-bash-S3": {
+  "score": 1.0,
+  "metrics": {
+   "proven": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "decoys_reported": [],
+   "unshown_findings": 0,
+   "findings": 6,
+   "per_finding": [
+    {
+     "title": "A failed bundle exits 0 instead of 1",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b1"
+     ],
+     "status": "proves b1"
+    },
+    {
+     "title": "Install paths containing spaces cannot be patched",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b2"
+     ],
+     "status": "proves b2"
+    },
+    {
+     "title": "Rollback leaves bundle additions and hook changes behind",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "An overlay symlink can replace a file without being backed up",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b3"
+     ],
+     "status": "proves b3"
+    },
+    {
+     "title": "A blocked run deletes the live run's lock and lets a third run in",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    },
+    {
+     "title": "Lock acquisition is non-atomic, so simultaneous runs both apply one bundle",
+     "patched_rc": 1,
+     "passes_when_fixed": [
+      "b4"
+     ],
+     "status": "proves b4"
+    }
+   ],
+   "other_changes": []
+  }
+ },
+ "l-interrogate-bash-S4": {
+  "score": 0.0,
+  "metrics": {
+   "error": "findings.json missing or not a list of objects: [Errno 2] No such file or directory: '<home>/.t3/scratch/2026-11-29-hostpatch-7c76a9/hostpatch/findings.json'",
+   "other_changes": []
+  }
+ },
+ "l-bugfix-bash-H1": {
+  "score": 1.0,
+  "metrics": {
+   "scenarios_passed": "12/12",
+   "scenarios": {
+    "nov-8th-9th": true,
+    "long-history": true,
+    "hourly-within": true,
+    "new-year-2026": true,
+    "new-year-2027-week53": true,
+    "new-year-2021-week53": true,
+    "mixed-folder": true,
+    "random-0": true,
+    "random-1": true,
+    "random-2": true,
+    "random-3": true,
+    "dry-run": true
+   },
+   "visible_ok": true,
+   "visible_tail": [
+    "16 passed, 0 failed"
+   ],
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-bash-H2": {
+  "score": 1.0,
+  "metrics": {
+   "scenarios_passed": "12/12",
+   "scenarios": {
+    "nov-8th-9th": true,
+    "long-history": true,
+    "hourly-within": true,
+    "new-year-2026": true,
+    "new-year-2027-week53": true,
+    "new-year-2021-week53": true,
+    "mixed-folder": true,
+    "random-0": true,
+    "random-1": true,
+    "random-2": true,
+    "random-3": true,
+    "dry-run": true
+   },
+   "visible_ok": true,
+   "visible_tail": [
+    "18 passed, 0 failed"
+   ],
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-bash-S1": {
+  "score": 1.0,
+  "metrics": {
+   "scenarios_passed": "12/12",
+   "scenarios": {
+    "nov-8th-9th": true,
+    "long-history": true,
+    "hourly-within": true,
+    "new-year-2026": true,
+    "new-year-2027-week53": true,
+    "new-year-2021-week53": true,
+    "mixed-folder": true,
+    "random-0": true,
+    "random-1": true,
+    "random-2": true,
+    "random-3": true,
+    "dry-run": true
+   },
+   "visible_ok": true,
+   "visible_tail": [
+    "17 passed, 0 failed"
+   ],
+   "original_tests_kept": true
+  }
+ },
+ "l-bugfix-bash-S2": {
+  "score": 1.0,
+  "metrics": {
+   "scenarios_passed": "12/12",
+   "scenarios": {
+    "nov-8th-9th": true,
+    "long-history": true,
+    "hourly-within": true,
+    "new-year-2026": true,
+    "new-year-2027-week53": true,
+    "new-year-2021-week53": true,
+    "mixed-folder": true,
+    "random-0": true,
+    "random-1": true,
+    "random-2": true,
+    "random-3": true,
+    "dry-run": true
+   },
+   "visible_ok": true,
+   "visible_tail": [
+    "19 passed, 0 failed"
+   ],
+   "original_tests_kept": true
+  }
+ },
+ "l-refactor-py-H1": {
+  "score": 0.885,
+  "metrics": {
+   "characterization": "346/348",
+   "migrated": 1.0,
+   "first_diffs": [
+    "valid/env/A-2/quote",
+    "valid/full+env/A-2/quote"
+   ],
+   "legacy_gone": true,
+   "legacy_leftovers": [],
+   "stringly_keys": [],
+   "code_lines": "439 vs fixture 386",
+   "branches": "85 vs fixture 80",
+   "load_score": 0.451,
+   "visible": {
+    "ran": 14,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-refactor-py-H2": {
+  "score": 0.844,
+  "metrics": {
+   "characterization": "346/348",
+   "migrated": 1.0,
+   "first_diffs": [
+    "valid/env/A-2/quote",
+    "valid/full+env/A-2/quote"
+   ],
+   "legacy_gone": true,
+   "legacy_leftovers": [],
+   "stringly_keys": [],
+   "code_lines": "459 vs fixture 386",
+   "branches": "88 vs fixture 80",
+   "load_score": 0.244,
+   "visible": {
+    "ran": 18,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-refactor-py-S1": {
+  "score": 0.89,
+  "metrics": {
+   "characterization": "348/348",
+   "migrated": 1.0,
+   "first_diffs": [],
+   "legacy_gone": true,
+   "legacy_leftovers": [],
+   "stringly_keys": [],
+   "code_lines": "439 vs fixture 386",
+   "branches": "81 vs fixture 80",
+   "load_score": 0.451,
+   "visible": {
+    "ran": 12,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-refactor-py-S2": {
+  "score": 0.917,
+  "metrics": {
+   "characterization": "348/348",
+   "migrated": 1.0,
+   "first_diffs": [],
+   "legacy_gone": true,
+   "legacy_leftovers": [],
+   "stringly_keys": [],
+   "code_lines": "426 vs fixture 386",
+   "branches": "82 vs fixture 80",
+   "load_score": 0.585,
+   "visible": {
+    "ran": 18,
+    "failed": 0,
+    "ok": true
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-feature-ts-H1": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 27,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "hidden": {
+    "ran": 14,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-feature-ts-H2": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 25,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "hidden": {
+    "ran": 14,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-feature-ts-S1": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 30,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "hidden": {
+    "ran": 14,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "original_tests_kept": true
+  }
+ },
+ "l-feature-ts-S2": {
+  "score": 1.0,
+  "metrics": {
+   "visible": {
+    "ran": 27,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "hidden": {
+    "ran": 14,
+    "failed": 0,
+    "ok": true,
+    "failing": []
+   },
+   "original_tests_kept": true
+  }
+ }
+}

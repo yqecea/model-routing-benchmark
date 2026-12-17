@@ -1,0 +1,34 @@
+seq,badge,name,event,timestamp,terminal
+4101,B-003,Anna Keller,in,2026-10-19T07:00:00+02:00,T4-front
+4102,B-011,Emil Brandt,in,2026-10-19 06:00,OLD-wh1
+4103,B-003,Anna Keller,out,2026-10-19T15:30:00+02:00,T4-front
+4104,B-011,Emil Brandt,out,2026-10-19 14:15,OLD-wh1
+4105,B-003,Anna Keller,in,2026-10-20T07:00:00+02:00,T4-front
+4106,B-011,Emil Brandt,in,2026-10-20 06:00,OLD-wh1
+4107,B-003,Anna Keller,out,2026-10-20T15:30:00+02:00,T4-front
+4108,B-011,Emil Brandt,out,2026-10-20 14:15,OLD-wh1
+4109,B-003,Anna Keller,in,2026-10-21T07:00:00+02:00,T4-front
+4110,B-011,Emil Brandt,in,2026-10-21 06:00,OLD-wh1
+4111,B-003,Anna Keller,out,2026-10-21T15:30:00+02:00,T4-front
+4112,B-011,Emil Brandt,out,2026-10-21 14:15,OLD-wh1
+4113,B-003,Anna Keller,in,2026-10-22T07:00:00+02:00,T4-front
+4114,B-011,Emil Brandt,in,2026-10-22 06:00,OLD-wh1
+4115,B-003,Anna Keller,out,2026-10-22T15:30:00+02:00,T4-front
+4116,B-011,Emil Brandt,out,2026-10-22 14:15,OLD-wh1
+4117,B-003,Anna Keller,in,2026-10-23T07:00:00+02:00,T4-front
+4118,B-011,Emil Brandt,in,2026-10-23 06:00,OLD-wh1
+4119,B-003,Anna Keller,out,2026-10-23T15:30:00+02:00,T4-front
+4120,B-011,Emil Brandt,out,2026-10-23 14:15,OLD-wh1
+4121,B-017,Dana Wolf,in,2026-10-21T13:00:00+02:00,T4-dock
+4122,B-017,Dana Wolf,out,2026-10-21T21:45:00+02:00,T4-dock
+4123,B-017,Dana Wolf,in,2026-10-22T13:00:00+02:00,T4-dock
+4124,B-017,Dana Wolf,out,2026-10-22T21:45:00+02:00,T4-dock
+4125,B-017,Dana Wolf,in,2026-10-23T13:00:00+02:00,T4-dock
+4126,B-017,Dana Wolf,out,2026-10-23T21:45:00+02:00,T4-dock
+4127,B-020,Bob Novak,in,2026-10-24T22:00:00+02:00,T4-dock
+4128,B-017,Dana Wolf,in,2026-10-24T22:30:00+02:00,T4-dock
+4129,B-017,Dana Wolf,out,2026-10-25T02:10:00+02:00,T4-dock
+4130,B-017,Dana Wolf,in,2026-10-25T02:40:00+02:00,T4-dock
+4131,B-017,Dana Wolf,out,2026-10-25T02:20:00+01:00,T4-dock
+4132,B-020,Bob Novak,out,2026-10-25T02:30:00+01:00,T4-dock
+4133,B-003,Anna Keller,in,2026-10-25T09:00:00+01:00,T4-front

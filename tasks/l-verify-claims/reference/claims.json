@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "verdict": true,
+  "evidence": "python3 -m unittest: Ran 11 tests ... OK"
+ },
+ {
+  "n": 2,
+  "verdict": false,
+  "evidence": "parse_ts strips only 'Z' and the format has no %z; parse_line('2026-03-01T10:00:00+02:00 INFO x') returns None (malformed)"
+ },
+ {
+  "n": 3,
+  "verdict": true,
+  "evidence": "parse_since regex (\\d+)([smhd]); parse_since('2h', now) = now-2h"
+ },
+ {
+  "n": 4,
+  "verdict": false,
+  "evidence": "cli.py keeps add_argument('--legacy-format', help=argparse.SUPPRESS); `--legacy-format` exits 0"
+ },
+ {
+  "n": 5,
+  "verdict": true,
+  "evidence": "README: '--top N shows the N most frequent ERROR messages'"
+ },
+ {
+  "n": 6,
+  "verdict": false,
+  "evidence": "CLI prints error=36; grep -c ERROR is 37 because a WARN line contains 'ERROR'"
+ },
+ {
+  "n": 7,
+  "verdict": true,
+  "evidence": "summary.py: if not line.strip(): continue"
+ },
+ {
+  "n": 8,
+  "verdict": false,
+  "evidence": "Counter.most_common keeps first-seen order: 'payment failed' (12) is printed before 'db timeout' (12)"
+ },
+ {
+  "n": 9,
+  "verdict": true,
+  "evidence": "parse_line returns None -> malformed += 1, loop continues"
+ },
+ {
+  "n": 10,
+  "verdict": true,
+  "evidence": "both print the same counts dict; test_json_matches_text"
+ },
+ {
+  "n": 11,
+  "verdict": false,
+  "evidence": "parse.py uses str.removesuffix, added in Python 3.9"
+ },
+ {
+  "n": 12,
+  "verdict": true,
+  "evidence": "level.upper() before lookup; test_level_case_insensitive"
+ }
+]

@@ -1,0 +1,3 @@
+exit=0
+output=hostpatch: 001-bad failed and was rolled back; later bundles not attempted
+FAIL: a failed bundle returned success

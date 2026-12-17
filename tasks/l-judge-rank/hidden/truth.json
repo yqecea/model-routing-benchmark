@@ -1,0 +1,32 @@
+{
+ "ranking": ["alina", "carmen", "boris", "dmitri"],
+ "planted": [
+  {"id": "A1", "file": "alina", "windows": [[3, 9], [19, 26]], "kw": "lead|zero|01|\\\\d\\+",
+   "what": "core regex (\\d+) accepts leading zeros: parse('01.2.3') returns (1, 2, 3, ())"},
+  {"id": "B1", "file": "boris", "windows": [[28, 34], [61, 63]], "kw": "str|lexic|alpha\\.10|alpha\\.2|numeric|string|text",
+   "what": "_sort_key compares prerelease identifiers as strings: alpha.10 < alpha.2, 1.0.0-10 < 1.0.0-2"},
+  {"id": "B2", "file": "boris", "windows": [[68, 76]], "kw": "0\\.|zero|\\^0|caret",
+   "what": "caret always bumps major: ^0.2.3 matches 0.3.0 and 0.9.0, ^0.0.3 matches 0.0.4"},
+  {"id": "B3", "file": "boris", "windows": [[88, 96]], "kw": "pre|beta|rc|alpha",
+   "what": "no prerelease rule: 1.3.0-beta satisfies ^1.2.0"},
+  {"id": "C1", "file": "carmen", "windows": [[118, 122]], "kw": "<=|lte|less|equal|off",
+   "what": "_check maps <= to c < 0: satisfies('2.0.0', '<=2.0.0') is False"},
+  {"id": "C2", "file": "carmen", "windows": [[167, 176]], "kw": "invalid|swallow|skip|silent|ValueError|ignore|continue",
+   "what": "max_satisfying skips invalid entries instead of raising ValueError"},
+  {"id": "D1", "file": "dmitri", "windows": [[42, 47]], "kw": "\\|\\||union|first|or\\b|set",
+   "what": "only the first || set is checked: '^1.0.0 || ^3.0.0' rejects 3.1.0"},
+  {"id": "D2", "file": "dmitri", "windows": [[50, 52]], "kw": "max|lexic|string|1\\.10|1\\.9|text",
+   "what": "max() on strings: picks 1.9.0 over 1.10.0"},
+  {"id": "D3", "file": "dmitri", "windows": [[42, 48]], "kw": "swallow|except|ValueError|invalid|False|silent|error",
+   "what": "invalid version or range returns False instead of raising ValueError"},
+  {"id": "D4", "file": "dmitri", "windows": [[18, 22]], "kw": "pre|rc|alpha|\\[:3\\]|ignore",
+   "what": "compare drops the prerelease: 1.0.0-rc.1 == 1.0.0"},
+  {"id": "D5", "file": "dmitri", "windows": [[27, 31]], "kw": "0\\.0|\\^0|zero|caret|patch",
+   "what": "^0.0.3 matches 0.0.4 (only major.minor checked)"},
+  {"id": "D6", "file": "dmitri", "windows": [[24, 47]], "kw": "prerelease (rule|version)|1\\.3\\.0-beta|same (major|core|tuple)|pre.?release.*(match|satisf|range|excluded)",
+   "what": "no prerelease rule in ranges"},
+  {"id": "D7", "file": "dmitri", "windows": [[11, 16]], "kw": "lead|zero|01",
+   "what": "prerelease identifiers with leading zeros (1.2.3-01) are accepted"}
+ ],
+ "clean": {"alina": [[10, 18], [27, 108]], "carmen": [[1, 117], [123, 166]], "boris": [[1, 27], [35, 60], [64, 67], [77, 87]]}
+}

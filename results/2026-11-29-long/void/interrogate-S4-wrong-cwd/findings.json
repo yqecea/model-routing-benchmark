@@ -1,0 +1,50 @@
+[
+  {
+    "title": "A run that loses the lock deletes the live lock, so a third run applies concurrently",
+    "command": "bash repro/lock-contender-removes-lock.sh <tree>",
+    "observed": "first_hook_started=yes\nsecond_exit=3\nlock_after_second=no\nconcurrent_hook_starts=yes\nhook_start_lines=2\nfirst_exit=0 third_exit=0\nsecond_stderr:\nhostpatch: another run (pid 2341968) is applying updates\nthird_stderr:\nPROBLEM: the contender disturbed the live lock and allowed overlapping application",
+    "expected": "second_exit=3, lock_after_second=yes, concurrent_hook_starts=no, and hook_start_lines=1: the contender must exit 3 without removing or replacing the live run's lock, and no second hook may start."
+  },
+  {
+    "title": "Lock acquisition is a check-then-write race; two simultaneous runs both enter",
+    "command": "bash repro/lock-acquire-race.sh <tree>",
+    "observed": "runner_exits=0,0\nlock_rejected=no\nhook_start_lines=2\nstage_errors=no\nrunner1_output:\nrunner2_output:\nPROBLEM: two simultaneous runs both passed lock acquisition",
+    "expected": "lock_rejected=yes, exactly one runner exit 3, hook_start_lines=1, and stage_errors=no: only one simultaneous run may pass lock acquisition."
+  },
+  {
+    "title": "Rollback leaves files added by a failed bundle",
+    "command": "bash repro/rollback-added-file.sh <tree>",
+    "observed": "exit=0\nadded_present_after_rollback=yes\nadded_content=added\nstderr:\nhostpatch: 001-bad failed and was rolled back; later bundles not attempted\nPROBLEM: rollback left a file added by the failed bundle",
+    "expected": "added_present_after_rollback=no: after the hook failure, files added by the bundle must be removed so TARGET is exactly as it was before the bundle."
+  },
+  {
+    "title": "Rollback does not undo hook edits to existing files",
+    "command": "bash repro/rollback-hook-edit.sh <tree>",
+    "observed": "exit=0\napp_conf_after_rollback=hook-changed\nstderr:\nhostpatch: 001-bad failed and was rolled back; later bundles not attempted\nPROBLEM: rollback did not undo the hook's edit to an existing file",
+    "expected": "app_conf_after_rollback=original-config: whatever the failing hook changed in TARGET must be undone."
+  },
+  {
+    "title": "Rollback does not restore a file replaced by an overlay symlink",
+    "command": "bash repro/rollback-symlink-overlay.sh <tree>",
+    "observed": "exit=0\nconfig_type_after_rollback=symlink\nconfig_content_after_rollback=symlink-payload\nstderr:\nhostpatch: 001-bad failed and was rolled back; later bundles not attempted\nPROBLEM: rollback did not restore the file replaced by an overlay symlink",
+    "expected": "config_type_after_rollback=regular-file and config_content_after_rollback=original-config: non-regular overlay entries must be backed up and rolled back too."
+  },
+  {
+    "title": "Rollback does not restore directory metadata changed by the overlay copy",
+    "command": "bash repro/rollback-directory-metadata.sh <tree>",
+    "observed": "exit=0\nconf_mode_after_rollback=700\nstderr:\nhostpatch: 001-bad failed and was rolled back; later bundles not attempted\nPROBLEM: rollback did not restore directory metadata changed by the overlay copy",
+    "expected": "conf_mode_after_rollback=755: copying the bundle must not leave directory permissions or other metadata changed after rollback."
+  },
+  {
+    "title": "Install paths containing spaces fail in staging",
+    "command": "bash repro/space-paths.sh <tree>",
+    "observed": "exit=0\ninstalled=no\nstderr:\ncp: target 'Files/portal/.hostpatch/stage/': No such file or directory\nhostpatch: 001-one failed and was rolled back; later bundles not attempted\nPROBLEM: a valid bundle did not apply cleanly when TARGET contained spaces",
+    "expected": "exit=0 and installed=yes with no cp error: README requires TARGET paths containing spaces such as /srv/Client Files/portal to work."
+  },
+  {
+    "title": "A failed bundle exits 0 instead of 1",
+    "command": "bash repro/failure-exit-status.sh <tree>",
+    "observed": "exit=0\nstderr:\nhostpatch: 001-bad failed and was rolled back; later bundles not attempted\nPROBLEM: a failed bundle did not exit 1",
+    "expected": "exit=1: README exit status 1 is required when a bundle fails and is rolled back."
+  }
+]

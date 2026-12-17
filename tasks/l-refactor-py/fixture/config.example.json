@@ -1,0 +1,14 @@
+{
+  "warehouse": {"code": "BER1", "max_batch": 25, "pick_strategy": "zone"},
+  "pricing": {"currency": "EUR", "rounding": "half_up"},
+  "tax": {"default_rate": 0.19, "rates": {"AT": 0.2, "CH": 0.081}, "prices_include_vat": false},
+  "discounts": {"enabled": true, "bulk_min_items": 10, "bulk_percent": 5.0, "codes": {"WELCOME10": 10}, "max_amount": 100.0},
+  "shipping": {"free_over": 50.0, "base_fee": 4.9, "express_fee": 12.0},
+  "carriers": {"dhl": {"account": "D-1234", "surcharge": 0.0}, "ups": {"account": "U-77", "surcharge": 1.5}},
+  "packing": {"box_sizes": [1, 4, 12], "max_weight_kg": 20.0, "fragile_separate": true},
+  "inventory": {"safety_stock": 0, "allow_backorder": false},
+  "labels": {"format": "pdf", "dpi": 203, "copies_per_box": 1},
+  "notify": {"enabled": true, "webhook_url": "https://hooks.example/ship", "sender": "shop@example.com", "channels": ["email"]},
+  "retry": {"max_attempts": 3, "initial_delay": 1.0, "backoff": 2.0, "max_delay": 60.0},
+  "returns": {"window_days": 30, "restocking_fee_percent": 0.0, "refund_shipping": false}
+}

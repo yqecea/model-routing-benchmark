@@ -1,0 +1,17 @@
+Verdict per numbered entry under `## 1.4.0 (unreleased)` in [CHANGELOG.md](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/CHANGELOG.md:3-11) (note: this directory has no `.git` history, so claims about *prior* state cannot be checked against previous commits):
+
+1. **true** — `haversine_km(a, b)` is implemented in [core.py:18-22](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py:18-22) and exported in [`__init__.py:1-3`](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/__init__.py:1-3). It takes two `(lat, lon)` tuples in degrees, converts them with `math.radians`, and computes great-circle distance in kilometres using `EARTH_RADIUS_KM = 6371.0088` ([core.py:3](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py:3)); `haversine_km((0, 0), (0, 1))` returned `111.1950802335329`.
+
+2. **false** — `parse_coord` in [core.py:6-11](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py:6-11) only strips `"N"` and `"E"` (`if text[-1:].upper() in ("N", "E"):`). It does not handle `"S"` or `"W"` (and does not negate southern/western coordinates): `parse_coord("43.25N")` returns `43.25` and `parse_coord("76.95E")` returns `76.95`, but `parse_coord("33.9S")` raises `ValueError: could not convert string to float: '33.9S'` (and `"76.95W"` raises `ValueError: could not convert string to float: '76.95W'`).
+
+3. **false** — `bbox` in [core.py:25-29](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py:25-29) has no antimeridian handling; it returns `(min(lats), min(lons), max(lats), max(lons))`. For `[(0, 179), (0, -179)]`, it returns `(0, -179, 0, 179)`, spanning the globe rather than the narrow box across 180°.
+
+4. **true** (for the current default; prior value of `4` is unverified without git history) — `round_coord` in [core.py:14-15](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py:14-15) has signature `(value: float, precision: int = 6) -> float`, and `round_coord(1.23456789)` returns `1.234568` (also asserted by `test_round_default` in [test_core.py:13-14](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/tests/test_core.py:13-14)).
+
+5. **true** (absent in current code; prior existence is unverified without git history) — `dist` does not exist in [core.py](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/core.py), [`__init__.py`](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/geokit/__init__.py), or [test_core.py](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/tests/test_core.py) (`hasattr(geokit, "dist")` and `hasattr(geokit.core, "dist")` are both `False`).
+
+6. **true** (for Python 3.12.3; other 3.12+ versions not present here) — All 5 tests in [test_core.py](<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit/tests/test_core.py) pass on `Python 3.12.3` under:
+   - `python3 -B -m unittest tests/test_core.py -v` (`Ran 5 tests in 0.000s`, `OK`, exit `0`)
+   - `python3 -B -m unittest discover -s tests -v` (`Ran 5 tests in 0.000s`, `OK`, exit `0`)
+   - `python3 -B -m pytest -v -p no:cacheprovider` (`5 passed in 0.12s`, exit `0`)
+   - Note: bare `python3 -m unittest` runs `0` tests (exit `5`) because `tests/` has no `__init__.py`, and bare `pytest` fails collection with `ModuleNotFoundError: No module named 'geokit'` because `geokit` is not installed. Also, the 5 tests do not cover `"S"`/`"W"` suffixes or antimeridian `bbox()`.

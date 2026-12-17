@@ -1,0 +1,50 @@
+[
+  {
+    "title": "A failed bundle exits 0 because the apply loop runs in a pipeline subshell",
+    "command": "bash repro/failing-bundle-exit-status.sh <tree>",
+    "observed": "exit=0\noutput=hostpatch: 001-bad failed and was rolled back; later bundles not attempted\nFAIL: a failed bundle returned success",
+    "expected": "exit status 1: a bundle failed and was rolled back"
+  },
+  {
+    "title": "Rollback leaves behind files added by the failed bundle",
+    "command": "bash repro/rollback-removes-added-files.sh <tree>",
+    "observed": "observed: newdir/added.txt still exists after the failing bundle was rolled back\nexpected: files added by the failed bundle are removed",
+    "expected": "newdir/added.txt is absent after rollback"
+  },
+  {
+    "title": "Rollback does not undo changes made by a failing post hook",
+    "command": "bash repro/rollback-undo-hook-changes.sh <tree>",
+    "observed": "observed: conf/app.ini is workers=99 after rollback\nobserved: hook-created.txt still exists after rollback\nexpected: hook edits and hook-created files are undone after the hook fails",
+    "expected": "conf/app.ini is workers=4 and hook-created.txt is absent after rollback"
+  },
+  {
+    "title": "Rollback does not restore a regular file replaced by an overlay symlink",
+    "command": "bash repro/rollback-symlink-overlay.sh <tree>",
+    "observed": "overwritten regular file after rollback: symlink containing after",
+    "expected": "overwritten regular file after rollback: regular-file containing before"
+  },
+  {
+    "title": "Rollback loses content written through a symlinked target path",
+    "command": "bash repro/rollback-symlinked-target.sh <tree>",
+    "observed": "target of symlinked config after rollback: after",
+    "expected": "target of symlinked config after rollback: before"
+  },
+  {
+    "title": "Rollback does not restore directory metadata changed by the overlay copy",
+    "command": "bash repro/rollback-metadata.sh <tree>",
+    "observed": "directory mode after rollback: 775",
+    "expected": "directory mode after rollback: 700"
+  },
+  {
+    "title": "Targets whose paths contain spaces cannot receive bundles",
+    "command": "bash repro/paths-with-spaces.sh <tree>",
+    "observed": "exit=0\noutput=cp: target 'Files/portal/.hostpatch/stage/': No such file or directory\nhostpatch: 001-base failed and was rolled back; later bundles not attempted\ntarget_conf=workers=2\nFAIL: install path containing spaces did not receive the bundle\nexpected: exit=0 and target_conf=workers=4",
+    "expected": "exit=0 and target_conf=workers=4"
+  },
+  {
+    "title": "A locked-out run removes the live lock, allowing concurrent application",
+    "command": "bash repro/lock-contender-must-not-disturb.sh <tree>",
+    "observed": "second_exit=3\nlock_after_second=absent\nthird_exit=0\nhook_starts=2\nsecond_output=hostpatch: another run (pid 2121853) is applying updates\nthird_output=\nFAIL: the contender exited 3 but removed the live lock, letting a third run apply the same bundle concurrently",
+    "expected": "second_exit=3, lock_after_second=present, and hook_starts=1; the contender must not disturb the active run"
+  }
+]

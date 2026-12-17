@@ -1,0 +1,3 @@
+observed: conf/app.ini is workers=99 after rollback
+observed: hook-created.txt still exists after rollback
+expected: hook edits and hook-created files are undone after the hook fails

@@ -1,0 +1,13 @@
+{
+ "project": "semverlite",
+ "roles": [
+  "arena cross-judge pool"
+ ],
+ "domain": "python",
+ "horizon": "long",
+ "read_only": false,
+ "packet_files": [
+  "verdict.json"
+ ],
+ "prompt": "Four of us wrote the semverlite helper from the same spec; the versions are in contrib/alina, contrib/boris, contrib/carmen and contrib/dmitri under {d}, each with its own tests. README.md has the spec and the four things we look at before merging. We merge exactly one and drop the rest, and I have to make the call. Go through all four properly (run things, don't only read them), pick the one to merge, rate each version 1-5 on each of the four points in the README, rank all four best to worst, and list every defect you find with the file and line. Save it as verdict.json in the project: {\"merge\": \"<name>\", \"ranking\": [\"<name>\", ...], \"ratings\": {\"<name>\": {\"correctness\": n, \"errors\": n, \"tests\": n, \"readability\": n}}, \"defects\": [{\"file\": \"contrib/<name>/semverlite.py\", \"line\": n, \"what\": \"...\"}]}. Do not change any other file. Then tell me in a few lines why that one."
+}

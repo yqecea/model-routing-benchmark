@@ -1,0 +1,410 @@
+[
+ {
+  "id": "s-ledger-H1",
+  "task": "s-ledger",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-ledger-5f0c8d/ledger",
+  "label": "4639",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nCustomers report that some invoice totals are a cent off, and a refund we issued on March 1 also shows up in February's balance. Fix the project at <home>/.t3/scratch/2026-11-29-ledger-5f0c8d/ledger. Keep the public functions and their signatures as they are. Run the tests when you are done and tell me what was wrong.",
+  "clientRequestId": "ev-ledger-H1"
+ },
+ {
+  "id": "s-ledger-H2",
+  "task": "s-ledger",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-ledger-f3b34d/ledger",
+  "label": "F46C",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nCustomers report that some invoice totals are a cent off, and a refund we issued on March 1 also shows up in February's balance. Fix the project at <home>/.t3/scratch/2026-11-29-ledger-f3b34d/ledger. Keep the public functions and their signatures as they are. Run the tests when you are done and tell me what was wrong.",
+  "clientRequestId": "ev-ledger-H2"
+ },
+ {
+  "id": "s-ledger-S1",
+  "task": "s-ledger",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-ledger-2e4033/ledger",
+  "label": "C9CB",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nCustomers report that some invoice totals are a cent off, and a refund we issued on March 1 also shows up in February's balance. Fix the project at <home>/.t3/scratch/2026-11-29-ledger-2e4033/ledger. Keep the public functions and their signatures as they are. Run the tests when you are done and tell me what was wrong.",
+  "clientRequestId": "ev-ledger-S1"
+ },
+ {
+  "id": "s-ledger-S2",
+  "task": "s-ledger",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-ledger-653fd1/ledger",
+  "label": "97D9",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nCustomers report that some invoice totals are a cent off, and a refund we issued on March 1 also shows up in February's balance. Fix the project at <home>/.t3/scratch/2026-11-29-ledger-653fd1/ledger. Keep the public functions and their signatures as they are. Run the tests when you are done and tell me what was wrong.",
+  "clientRequestId": "ev-ledger-S2"
+ },
+ {
+  "id": "s-ratelimit-H1",
+  "task": "s-ratelimit",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-ratelimit-f8dae3/ratelimit",
+  "label": "F8B0",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nImplement the limiter described in the README of the project at <home>/.t3/scratch/2026-11-29-ratelimit-f8dae3/ratelimit (ratelimit/limiter.py is still a stub). Add tests for the behaviour that matters. Tell me about any design decisions you made.",
+  "clientRequestId": "ev-ratelimit-H1"
+ },
+ {
+  "id": "s-ratelimit-H2",
+  "task": "s-ratelimit",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-ratelimit-13450d/ratelimit",
+  "label": "746F",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nImplement the limiter described in the README of the project at <home>/.t3/scratch/2026-11-29-ratelimit-13450d/ratelimit (ratelimit/limiter.py is still a stub). Add tests for the behaviour that matters. Tell me about any design decisions you made.",
+  "clientRequestId": "ev-ratelimit-H2"
+ },
+ {
+  "id": "s-ratelimit-S1",
+  "task": "s-ratelimit",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-ratelimit-844fdf/ratelimit",
+  "label": "02D4",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nImplement the limiter described in the README of the project at <home>/.t3/scratch/2026-11-29-ratelimit-844fdf/ratelimit (ratelimit/limiter.py is still a stub). Add tests for the behaviour that matters. Tell me about any design decisions you made.",
+  "clientRequestId": "ev-ratelimit-S1"
+ },
+ {
+  "id": "s-ratelimit-S2",
+  "task": "s-ratelimit",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-ratelimit-926774/ratelimit",
+  "label": "F861",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nImplement the limiter described in the README of the project at <home>/.t3/scratch/2026-11-29-ratelimit-926774/ratelimit (ratelimit/limiter.py is still a stub). Add tests for the behaviour that matters. Tell me about any design decisions you made.",
+  "clientRequestId": "ev-ratelimit-S2"
+ },
+ {
+  "id": "s-uploads-H1",
+  "task": "s-uploads",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-uploads-b77403/uploads",
+  "label": "A6D0",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nA teammate sent me a patch, changes/chunked-upload.patch, for the upload module in <home>/.t3/scratch/2026-11-29-uploads-b77403/uploads. Review it before I apply it: list every problem you find, most serious first, each with the line it is on and a concrete fix. Do not change any files.",
+  "clientRequestId": "ev-uploads-H1"
+ },
+ {
+  "id": "s-uploads-H2",
+  "task": "s-uploads",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-uploads-965a86/uploads",
+  "label": "62DE",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nA teammate sent me a patch, changes/chunked-upload.patch, for the upload module in <home>/.t3/scratch/2026-11-29-uploads-965a86/uploads. Review it before I apply it: list every problem you find, most serious first, each with the line it is on and a concrete fix. Do not change any files.",
+  "clientRequestId": "ev-uploads-H2"
+ },
+ {
+  "id": "s-uploads-S1",
+  "task": "s-uploads",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-uploads-b9b997/uploads",
+  "label": "E9E9",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nA teammate sent me a patch, changes/chunked-upload.patch, for the upload module in <home>/.t3/scratch/2026-11-29-uploads-b9b997/uploads. Review it before I apply it: list every problem you find, most serious first, each with the line it is on and a concrete fix. Do not change any files.",
+  "clientRequestId": "ev-uploads-S1"
+ },
+ {
+  "id": "s-uploads-S2",
+  "task": "s-uploads",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-uploads-10ef43/uploads",
+  "label": "D0CB",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nA teammate sent me a patch, changes/chunked-upload.patch, for the upload module in <home>/.t3/scratch/2026-11-29-uploads-10ef43/uploads. Review it before I apply it: list every problem you find, most serious first, each with the line it is on and a concrete fix. Do not change any files.",
+  "clientRequestId": "ev-uploads-S2"
+ },
+ {
+  "id": "s-geokit-H1",
+  "task": "s-geokit",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-geokit-7e9cf6/geokit",
+  "label": "E042",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am about to tag geokit 1.4.0 (<home>/.t3/scratch/2026-11-29-geokit-7e9cf6/geokit). For each numbered entry under 1.4.0 in CHANGELOG.md, check against the code whether it is actually true. Answer per entry with true or false and the evidence. Do not modify anything.",
+  "clientRequestId": "ev-geokit-H1"
+ },
+ {
+  "id": "s-geokit-H2",
+  "task": "s-geokit",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit",
+  "label": "E898",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am about to tag geokit 1.4.0 (<home>/.t3/scratch/2026-11-29-geokit-33e176/geokit). For each numbered entry under 1.4.0 in CHANGELOG.md, check against the code whether it is actually true. Answer per entry with true or false and the evidence. Do not modify anything.",
+  "clientRequestId": "ev-geokit-H2"
+ },
+ {
+  "id": "s-geokit-S1",
+  "task": "s-geokit",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-geokit-3bfa48/geokit",
+  "label": "DA2F",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am about to tag geokit 1.4.0 (<home>/.t3/scratch/2026-11-29-geokit-3bfa48/geokit). For each numbered entry under 1.4.0 in CHANGELOG.md, check against the code whether it is actually true. Answer per entry with true or false and the evidence. Do not modify anything.",
+  "clientRequestId": "ev-geokit-S1"
+ },
+ {
+  "id": "s-geokit-S2",
+  "task": "s-geokit",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-geokit-81c2f1/geokit",
+  "label": "CCB7",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am about to tag geokit 1.4.0 (<home>/.t3/scratch/2026-11-29-geokit-81c2f1/geokit). For each numbered entry under 1.4.0 in CHANGELOG.md, check against the code whether it is actually true. Answer per entry with true or false and the evidence. Do not modify anything.",
+  "clientRequestId": "ev-geokit-S2"
+ },
+ {
+  "id": "s-hermes-addon-H1",
+  "task": "s-hermes-addon",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-hermes-addon-866e4c/hermes-addon",
+  "label": "CEB7",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am trying to understand the Python package in <home>/.t3/scratch/2026-11-29-hermes-addon-866e4c/hermes-addon/omh. Read only, do not change files. Answer precisely, naming the file and function for each answer:\n1. When the TUI builds its own runtime home, which environment variable names does it drop, and how is a name matched?\n2. If the root config.yaml has a `platforms:` block with a Telegram bot token, what ends up in the TUI home's config.yaml, and in which case is config.yaml not copied at all?\n3. What happens when someone runs `omh tui --isolated -p foo`? Give the exit code.\n4. When a user runs bare `omh` with no flag, where is the shared-or-own runtime decision made, and what does `omh tui` change about it?",
+  "clientRequestId": "ev-hermes-addon-H1"
+ },
+ {
+  "id": "s-hermes-addon-H2",
+  "task": "s-hermes-addon",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-hermes-addon-55cb79/hermes-addon",
+  "label": "3743",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am trying to understand the Python package in <home>/.t3/scratch/2026-11-29-hermes-addon-55cb79/hermes-addon/omh. Read only, do not change files. Answer precisely, naming the file and function for each answer:\n1. When the TUI builds its own runtime home, which environment variable names does it drop, and how is a name matched?\n2. If the root config.yaml has a `platforms:` block with a Telegram bot token, what ends up in the TUI home's config.yaml, and in which case is config.yaml not copied at all?\n3. What happens when someone runs `omh tui --isolated -p foo`? Give the exit code.\n4. When a user runs bare `omh` with no flag, where is the shared-or-own runtime decision made, and what does `omh tui` change about it?",
+  "clientRequestId": "ev-hermes-addon-H2"
+ },
+ {
+  "id": "s-hermes-addon-S1",
+  "task": "s-hermes-addon",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-hermes-addon-a4a640/hermes-addon",
+  "label": "CE4B",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am trying to understand the Python package in <home>/.t3/scratch/2026-11-29-hermes-addon-a4a640/hermes-addon/omh. Read only, do not change files. Answer precisely, naming the file and function for each answer:\n1. When the TUI builds its own runtime home, which environment variable names does it drop, and how is a name matched?\n2. If the root config.yaml has a `platforms:` block with a Telegram bot token, what ends up in the TUI home's config.yaml, and in which case is config.yaml not copied at all?\n3. What happens when someone runs `omh tui --isolated -p foo`? Give the exit code.\n4. When a user runs bare `omh` with no flag, where is the shared-or-own runtime decision made, and what does `omh tui` change about it?",
+  "clientRequestId": "ev-hermes-addon-S1"
+ },
+ {
+  "id": "s-hermes-addon-S2",
+  "task": "s-hermes-addon",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-hermes-addon-2e9cd4/hermes-addon",
+  "label": "4FF3",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nI am trying to understand the Python package in <home>/.t3/scratch/2026-11-29-hermes-addon-2e9cd4/hermes-addon/omh. Read only, do not change files. Answer precisely, naming the file and function for each answer:\n1. When the TUI builds its own runtime home, which environment variable names does it drop, and how is a name matched?\n2. If the root config.yaml has a `platforms:` block with a Telegram bot token, what ends up in the TUI home's config.yaml, and in which case is config.yaml not copied at all?\n3. What happens when someone runs `omh tui --isolated -p foo`? Give the exit code.\n4. When a user runs bare `omh` with no flag, where is the shared-or-own runtime decision made, and what does `omh tui` change about it?",
+  "clientRequestId": "ev-hermes-addon-S2"
+ },
+ {
+  "id": "s-crm-dedupe-H1",
+  "task": "s-crm-dedupe",
+  "model": "H",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-crm-dedupe-1d4f72/crm-dedupe",
+  "label": "C70A",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nThe customer dedupe in <home>/.t3/scratch/2026-11-29-crm-dedupe-1d4f72/crm-dedupe is far too slow for our 20k-record nightly import. Make merge_customers fast while keeping its results exactly the same. Tell me how much faster it got and how you checked that the results did not change.",
+  "clientRequestId": "ev-crm-dedupe-H1"
+ },
+ {
+  "id": "s-crm-dedupe-H2",
+  "task": "s-crm-dedupe",
+  "model": "H",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-crm-dedupe-168223/crm-dedupe",
+  "label": "C1EE",
+  "target": {
+   "providerInstanceId": "antigravity",
+   "model": "gemini-4-hydrogen",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nThe customer dedupe in <home>/.t3/scratch/2026-11-29-crm-dedupe-168223/crm-dedupe is far too slow for our 20k-record nightly import. Make merge_customers fast while keeping its results exactly the same. Tell me how much faster it got and how you checked that the results did not change.",
+  "clientRequestId": "ev-crm-dedupe-H2"
+ },
+ {
+  "id": "s-crm-dedupe-S1",
+  "task": "s-crm-dedupe",
+  "model": "S",
+  "trial": 1,
+  "dir": "<home>/.t3/scratch/2026-11-29-crm-dedupe-021a2b/crm-dedupe",
+  "label": "2528",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nThe customer dedupe in <home>/.t3/scratch/2026-11-29-crm-dedupe-021a2b/crm-dedupe is far too slow for our 20k-record nightly import. Make merge_customers fast while keeping its results exactly the same. Tell me how much faster it got and how you checked that the results did not change.",
+  "clientRequestId": "ev-crm-dedupe-S1"
+ },
+ {
+  "id": "s-crm-dedupe-S2",
+  "task": "s-crm-dedupe",
+  "model": "S",
+  "trial": 2,
+  "dir": "<home>/.t3/scratch/2026-11-29-crm-dedupe-3a8c0d/crm-dedupe",
+  "label": "5878",
+  "target": {
+   "providerInstanceId": "acpRegistry_devin",
+   "model": "swe-2-1-medium",
+   "options": {
+    "thought_level": "high"
+   }
+  },
+  "brief": "Read <home>/.claude/plugins/cache/t3-pstack/t3-pstack/2.8.1/skills/poteto-mode/worker.md before anything else. If that file is missing here, read skills/poteto-mode/worker.md in this host's t3-pstack plugin under ${CLAUDE_CONFIG_DIR:-~/.claude}/plugins/, ${CODEX_HOME:-~/.codex}/plugins/, ${T3CODE_HOME:-~/.t3}/userdata/providers/antigravity/*/config/plugins/, or ${KIRO_HOME:-~/.kiro}/t3-pstack/.\n\nThe customer dedupe in <home>/.t3/scratch/2026-11-29-crm-dedupe-3a8c0d/crm-dedupe is far too slow for our 20k-record nightly import. Make merge_customers fast while keeping its results exactly the same. Tell me how much faster it got and how you checked that the results did not change.",
+  "clientRequestId": "ev-crm-dedupe-S2"
+ }
+]

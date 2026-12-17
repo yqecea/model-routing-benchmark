@@ -1,0 +1,14 @@
+{
+ "project": "crm-dedupe",
+ "roles": [
+  "perf-issue"
+ ],
+ "domain": "python",
+ "horizon": "short",
+ "read_only": false,
+ "packet_files": [
+  "crm_dedupe/*.py",
+  "tests/*.py"
+ ],
+ "prompt": "The customer dedupe in {d} is far too slow for our 20k-record nightly import. Make merge_customers fast while keeping its results exactly the same. Tell me how much faster it got and how you checked that the results did not change."
+}
