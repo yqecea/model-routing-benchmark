@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .common import TASKS, save_json
+from .common import TASKS, sandbox_env, save_json
 
 
 def grade_runs(out: Path, only: list[str] | None = None) -> dict:
@@ -38,6 +38,7 @@ def grade_runs(out: Path, only: list[str] | None = None) -> dict:
             text=True,
             timeout=1800,
             cwd=tdir,
+            env=sandbox_env(),
         )
         try:
             res[r["id"]] = json.loads(p.stdout.strip().splitlines()[-1])

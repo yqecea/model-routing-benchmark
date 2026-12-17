@@ -1,13 +1,24 @@
 """Shared paths and JSON helpers."""
 
 import json
+import os
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "tasks"
 RESULTS = ROOT / "results"
 CANDIDATES = ROOT / "candidates.json"
+SHIMS = Path(__file__).resolve().parent / "shims"
 SKIP_DIRS = ("__pycache__", ".git", "node_modules", ".pytest_cache")
+
+
+def sandbox_env() -> dict:
+    """Use the real agent-sandbox if present; otherwise prepend the bundled fallback shim."""
+    env = os.environ.copy()
+    if shutil.which("agent-sandbox") is None:
+        env["PATH"] = str(SHIMS) + os.pathsep + env.get("PATH", "")
+    return env
 
 
 def load_json(path: Path):
