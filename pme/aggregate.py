@@ -147,7 +147,7 @@ def report_markdown(results_dir: Path = RESULTS) -> str:
             for v in pt.values():
                 wins[_winner(models, v)] += 1
             lines.append("")
-            lines.append("Wins use the pre-registered rule: a gap smaller than the largest within-task trial spread is a tie. "
+            lines.append("Wins use the stated rule: a gap no larger than the largest within-task trial spread is a tie. "
                          f"Counts: {models[0]} {wins.get(models[0], 0)}, {models[1]} {wins.get(models[1], 0)}, tie {wins.get('tie', 0)}.")
         lines.append("")
         lines.append("### Per role")
