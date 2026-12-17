@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Minimal fallback for agent-sandbox on machines without the systemd runner.
+
+Implements the local mode CLI used by three timing graders:
+  agent-sandbox [--memory MiB] [--seconds N] local COMMAND [ARG...]
+
+It runs COMMAND with a timeout; it does NOT create a systemd cgroup scope and
+does not guarantee memory isolation. When the real agent-sandbox is installed,
+pme uses it instead. Exit 64 on bad usage, 124 on timeout, otherwise the
+child's return code.
+"""
+
+import os
+import subprocess
+import sys
+
+USAGE = "Usage: agent-sandbox [--memory MiB] [--seconds N] local COMMAND [ARG...]"
+
+
+def main(argv):
+    memory = 1536
+    seconds = 300
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--memory":
+            if i + 1 >= len(argv):
+                print(USAGE, file=sys.stderr)
+                return 64
+            memory = int(argv[i + 1]); i += 2
+        elif a == "--seconds":
+            if i + 1 >= len(argv):
+                print(USAGE, file=sys.stderr)
+                return 64
+            seconds = int(argv[i + 1]); i += 2
+        elif a == "--input":
+            print("agent-sandbox fallback supports local mode only", file=sys.stderr)
+            return 64
+        else:
+            break
+    if i >= len(argv) or argv[i] != "local" or i + 1 >= len(argv):
+        print(USAGE, file=sys.stderr)
+        return 64
+    cmd = argv[i + 1:]
+
+    def limit():
+        try:
+            import resource
+            nbytes = int(memory) * 1024 * 1024
+            resource.setrlimit(resource.RLIMIT_AS, (nbytes, nbytes))
+        except Exception:
+            pass  # best effort; never hide the child's own failure
+
+    try:
+        p = subprocess.run(cmd, preexec_fn=limit, timeout=int(seconds))
+        return p.returncode
+    except subprocess.TimeoutExpired:
+        return 124
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

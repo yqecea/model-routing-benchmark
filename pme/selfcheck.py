@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .common import SKIP_DIRS, TASKS, load_task, task_names
+from .common import SKIP_DIRS, TASKS, load_task, sandbox_env, task_names
 
 
 def run_selfcheck(names: list[str] | None = None) -> tuple[bool, list[dict]]:
@@ -37,6 +37,7 @@ def run_selfcheck(names: list[str] | None = None) -> tuple[bool, list[dict]]:
                     text=True,
                     timeout=1800,
                     cwd=tdir,
+                    env=sandbox_env(),
                 )
                 try:
                     got[variant] = json.loads(p.stdout.strip().splitlines()[-1])["score"]

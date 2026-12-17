@@ -20,7 +20,8 @@ the machine stayed near 3.4 GB free (owner's node, hermes, t3code, browsers). Th
 The "commands" count in runmeta.json comes from each provider's own turn items; agy and Devin report tool steps differently,
 so compare it within a model, not across.
 
-Public audit note (when publishing): the frozen briefs in runs.json show that the five early tasks
-(l-interrogate-bash, l-judge-rank, l-memo-prose, l-verify-claims, l-codemod-ts) carry the pre-clause RULES text,
-while l-bugfix-bash, l-bugfix-py, l-feature-ts, l-perf-py, l-hillclimb-py and l-refactor-py carry the final text.
-Scores were not recomputed. Only interrogate S1/S2 were voided for the shared-cwd collision; interrogate S4 kept its 0.
+Public audit note (when publishing): the frozen briefs in runs.json show that the early runs of five tasks
+(l-interrogate-bash H1/H2/S1/S2, plus all runs of l-judge-rank, l-memo-prose, l-verify-claims, l-codemod-ts)
+carry the pre-clause RULES text, while interrogate S3/S4 and l-bugfix-bash, l-bugfix-py, l-feature-ts,
+l-perf-py, l-hillclimb-py and l-refactor-py carry the final text. Scores were not recomputed. Only interrogate
+S1/S2 were voided for the shared-cwd collision; interrogate S4 kept its 0 objective score (combined 0.16).

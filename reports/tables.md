@@ -9,7 +9,7 @@ Models: **H** = Gemini 4 Hydrogen high, **S** = SWE-2.1 high
 | H: Gemini 4 Hydrogen high | 9 | 0.91 | 2.86 |
 | S: SWE-2.1 high | 9 | 0.89 | 14.33 |
 
-Wins use the pre-registered rule: a gap smaller than the largest within-task trial spread is a tie. Counts: H 2, S 3, tie 4.
+Wins use the stated rule: a gap no larger than the largest within-task trial spread is a tie. Counts: H 2, S 3, tie 4.
 
 ### Per role
 
@@ -57,7 +57,7 @@ Models: **H** = Gemini 4 Hydrogen high, **S** = SWE-2.1 high
 | H: Gemini 4 Hydrogen high | 6 | 0.96 | 1.44 |
 | S: SWE-2.1 high | 6 | 0.92 | 5.90 |
 
-Wins use the pre-registered rule: a gap smaller than the largest within-task trial spread is a tie. Counts: H 1, S 0, tie 5.
+Wins use the stated rule: a gap no larger than the largest within-task trial spread is a tie. Counts: H 1, S 0, tie 5.
 
 ### Per role
 
